@@ -280,6 +280,11 @@ function maybeEvent(){
  if(!pool.length)return;const ev=pool[Math.floor(roll*pool.length)%pool.length];G.eventUsed.push(ev.id);applyDelta(ev.delta);const r=G.risks.find(x=>x.name===ev.risk);if(r)r.level=clamp(r.level+5);addLog(ev.title,ev.text);
 }
 function confirmDecision(){
+ const confirmButton=$('confirmBtn');
+ if(selected<0 || !G || G.ended)return;
+ if(confirmButton){confirmButton.disabled=true;confirmButton.textContent='PROCESANDO…';}
+ try {
+
  if(selected<0 || !G || G.ended)return;
  const confirmButton=$('confirmBtn'); if(confirmButton){confirmButton.disabled=true;confirmButton.textContent='PROCESANDO…';}
  const d=decisionForPeriod(),o=d.opts[selected];applyDelta(o.e);schedule(o.delay,o.delay.reason);
@@ -301,7 +306,22 @@ function confirmDecision(){
  selected=-1;G.period++;localStorage.setItem('pw30',JSON.stringify(G));
  if(G.period>=G.duration){finish();return}
  render();window.scrollTo(0,0);
+
+ } catch(err) {
+   console.error('PROJECT WARS confirmDecision:',err);
+   const msg=(err && err.message) ? err.message : String(err);
+   const feedback=$('decisionFeedback');
+   if(feedback) feedback.innerHTML=`<div class="alert"><b>No se pudo completar esta decisión.</b><br>${msg}. La interfaz fue recuperada; revisá la partida antes de continuar.</div>`;
+   if(confirmButton){confirmButton.disabled=(selected<0);confirmButton.textContent='REINTENTAR CONFIRMACIÓN →';}
+ } finally {
+   const btn=$('confirmBtn');
+   if(btn && btn.textContent==='PROCESANDO…'){
+     btn.disabled=(selected<0);
+     btn.textContent='CONFIRMAR DECISIÓN →';
+   }
+ }
 }
+
 function saveAndExit(){localStorage.setItem('pw30',JSON.stringify(G));show('home');$('saveHint').textContent='Partida guardada. Podés reanudarla cuando quieras.'}
 function abandonCampaign(){if(confirm('¿Seguro que querés abandonar esta campaña? Se conservará la última partida guardada.'))show('home')}
 function finish(){

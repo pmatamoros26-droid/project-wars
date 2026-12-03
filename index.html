@@ -142,7 +142,7 @@ function startCampaign(){
  const budget=Math.max(5,Math.min(100,Number($('budgetInput').value)||25));
  const context=$('context').value,duration=Number($('duration').value),arg=$('argMode').value==='on';
  const ctx={stable:{label:'ESTABLE',cost:0.85,delay:.75},volatile:{label:'VOLÁTIL',cost:1.1,delay:1.05},critical:{label:'CRÍTICO',cost:1.35,delay:1.35},opportunity:{label:'OPORTUNIDAD',cost:.8,delay:.7}}[context];
- G={name:$('pmName').value.trim()||'Project Manager',budget,forecast:budget,spent:0,progress:0,planned:0,quality:82,safety:90,team:76,trust:78,risk:35,productivity:85,period:0,duration,context,ctx,arg,difficulty:$('difficulty').value,decisions:[],log:[],pending:[],risks:[
+ G={name:$('pmName').value.trim()||'Project Manager',budget,forecast:budget,spent:0,progress:0,planned:0,quality:82,safety:90,team:76,trust:78,risk:35,productivity:85,period:0,duration,context,ctx,arg,difficulty:$('difficulty').value,decisions:[],log:[],pending:[],eventUsed:[],risks:[
  {name:'Demora de equipos críticos',level:context==='critical'?78:52,owner:'Procurement',response:'Seguimiento de proveedor y alternativas técnicas'},
  {name:'Interferencias de ingeniería',level:48,owner:'Engineering',response:'Revisión de interfaces y liberaciones'},
  {name:'Productividad de contratistas',level:context==='volatile'?62:43,owner:'Construction',response:'Lookahead y remoción de restricciones'}

@@ -266,19 +266,45 @@ function resolveDeferred(){
  due.forEach(p=>{applyDelta(p.delta);addLog('Efecto diferido',p.reason)});
 }
 function maybeEvent(){
- if(!G.arg)return;
+ if(!G || !G.arg)return;
  if(!Array.isArray(G.eventUsed))G.eventUsed=[];
- const probability={stable:.12,volatile:.28,critical:.42,opportunity:.2}[G.context];
- let roll=(Math.sin((G.seed+G.period*7919)*.000013)*10000)%1;roll=Math.abs(roll);
+
+ const probabilities={stable:.12,volatile:.28,critical:.42,opportunity:.20};
+ const probability=probabilities[G.context] ?? .12;
+ const seed=Number(G.seed ?? 1);
+ const period=Number(G.period ?? 0);
+ let roll=Math.abs((Math.sin((seed+period*7919)*.000013)*10000)%1);
+ if(!Number.isFinite(roll))roll=.5;
  if(roll>probability)return;
- const pool=[
- {id:'fx',title:'Presión cambiaria sobre componentes importados',text:'El proveedor actualiza el precio de componentes importados. La exposición se concentra en equipos pendientes.',delta:{cost:.35,progress:-1,risk:3},risk:'Demora de equipos críticos'},
- {id:'supply',title:'Proveedor informa demora de fabricación',text:'Un componente de tablero no estará disponible en la fecha prevista. La fecha de entrega requiere mitigación.',delta:{cost:.25,progress:-2,risk:7},risk:'Demora de equipos críticos'},
- {id:'weather',title:'Ventana climática adversa en Neuquén',text:'Las condiciones de acceso reducen temporalmente la productividad de un frente de obra.',delta:{cost:.1,progress:-1,team:-1},risk:'Productividad de contratistas'},
- {id:'opportunity',title:'Oportunidad de compra consolidada',text:'Se abre una ventana para consolidar compras y reducir costos logísticos.',delta:{cost:-.25,progress:1,risk:-2},risk:'Demora de equipos críticos'},
- {id:'labor',title:'Disponibilidad limitada de cuadrillas',text:'Un contratista informa menor disponibilidad de personal para el próximo período.',delta:{cost:.15,progress:-2,team:-2,risk:4},risk:'Productividad de contratistas'}
- ].filter(x=>!G.eventUsed.includes(x.id));
- if(!pool.length)return;const ev=pool[Math.floor(roll*pool.length)%pool.length];G.eventUsed.push(ev.id);applyDelta(ev.delta);const r=G.risks.find(x=>x.name===ev.risk);if(r)r.level=clamp(r.level+5);addLog(ev.title,ev.text);
+
+ const events=[
+  {id:'fx',title:'Presión cambiaria sobre componentes importados',text:'El proveedor actualiza el precio de componentes importados. La exposición se concentra en equipos pendientes.',delta:{cost:.35,progress:-1,risk:3},risk:'Demora de equipos críticos'},
+  {id:'supply',title:'Proveedor informa demora de fabricación',text:'Un componente de tablero no estará disponible en la fecha prevista. La fecha de entrega requiere mitigación.',delta:{cost:.25,progress:-2,risk:7},risk:'Demora de equipos críticos'},
+  {id:'weather',title:'Ventana climática adversa en Neuquén',text:'Las condiciones de acceso reducen temporalmente la productividad de un frente de obra.',delta:{cost:.1,progress:-1,team:-1},risk:'Productividad de contratistas'},
+  {id:'opportunity',title:'Oportunidad de compra consolidada',text:'Se abre una ventana para consolidar compras y reducir costos logísticos.',delta:{cost:-.25,progress:1,risk:-2},risk:'Demora de equipos críticos'},
+  {id:'labor',title:'Disponibilidad limitada de cuadrillas',text:'Un contratista informa menor disponibilidad de personal para el próximo período.',delta:{cost:.15,progress:-2,team:-2},risk:'Productividad de contratistas'}
+ ];
+
+ const used=new Set(G.eventUsed.filter(id=>typeof id==='string'));
+ const pool=events.filter(event=>
+  event && typeof event.id==='string' && !used.has(event.id) &&
+  event.delta && typeof event.delta==='object'
+ );
+ if(pool.length===0)return;
+
+ const index=Math.min(pool.length-1,Math.floor(roll*pool.length));
+ const ev=pool[index];
+ if(!ev || !ev.id || !ev.delta)return;
+
+ G.eventUsed.push(ev.id);
+ applyDelta(ev.delta);
+
+ const riskItem=Array.isArray(G.risks)
+  ? G.risks.find(item=>item && item.name===ev.risk)
+  : null;
+ if(riskItem)riskItem.level=clamp(Number(riskItem.level||0)+5);
+
+ addLog(ev.title,ev.text);
 }
 function confirmDecision(){
  const confirmButton=$('confirmBtn');

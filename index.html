@@ -169,7 +169,25 @@ function render(){
 function choose(i){selected=i;render()}
 function addLog(title,text){G.log.push({period:G.period+1,title,text})}
 function schedule(effect,reason){G.pending.push({at:G.period+effect.at,delta:{...effect},reason})}
-function applyDelta(e){G.forecast+=e.cost*(G.arg?G.ctx.cost:1);G.spent+=Math.max(0,e.cost*.28);G.progress+=e.progress;G.quality+=e.quality;G.safety+=e.safety||0;G.team+=e.team||0;G.trust+=e.trust||0;G.risk+=e.risk||0;G.productivity+=(e.progress>1?1:-.5)+(e.team||0)*.3;G.quality=clamp(G.quality);G.safety=clamp(G.safety);G.team=clamp(G.team);G.trust=clamp(G.trust);G.risk=clamp(G.risk);G.productivity=clamp(G.productivity);G.progress=clamp(G.progress,0,110);G.forecast=Math.max(1,G.forecast)}
+function applyDelta(e){
+ // Todos los efectos son opcionales: un evento puede modificar solo algunas métricas.
+ // Normalizamos valores ausentes/no numéricos para evitar que undefined propague NaN.
+ const n=(value)=>Number.isFinite(Number(value))?Number(value):0;
+ const cost=n(e.cost), progress=n(e.progress), quality=n(e.quality),
+       safety=n(e.safety), team=n(e.team), trust=n(e.trust), risk=n(e.risk);
+ G.forecast=n(G.forecast)+cost*(G.arg?G.ctx.cost:1);
+ G.spent=n(G.spent)+Math.max(0,cost*.28);
+ G.progress=n(G.progress)+progress;
+ G.quality=n(G.quality)+quality;
+ G.safety=n(G.safety)+safety;
+ G.team=n(G.team)+team;
+ G.trust=n(G.trust)+trust;
+ G.risk=n(G.risk)+risk;
+ G.productivity=n(G.productivity)+(progress>1?1:-.5)+team*.3;
+ G.quality=clamp(G.quality);G.safety=clamp(G.safety);G.team=clamp(G.team);
+ G.trust=clamp(G.trust);G.risk=clamp(G.risk);G.productivity=clamp(G.productivity);
+ G.progress=clamp(G.progress,0,110);G.forecast=Math.max(1,G.forecast);
+}
 function resolveDeferred(){
  const due=G.pending.filter(p=>p.at===G.period);G.pending=G.pending.filter(p=>p.at!==G.period);
  due.forEach(p=>{applyDelta(p.delta);addLog('Efecto diferido',p.reason)});
@@ -216,6 +234,13 @@ function saveAndExit(){localStorage.setItem('pw30',JSON.stringify(G));show('home
 function abandonCampaign(){if(confirm('¿Seguro que querés abandonar esta campaña? Se conservará la última partida guardada.'))show('home')}
 function finish(){
  G.ended=true;G.progress=clamp(G.progress);G.planned=100;localStorage.setItem('pw30',JSON.stringify(G));
+ G.forecast=Number.isFinite(Number(G.forecast))?Number(G.forecast):G.budget;
+ G.budget=Number.isFinite(Number(G.budget))&&G.budget>0?Number(G.budget):25;
+ G.quality=Number.isFinite(Number(G.quality))?clamp(Number(G.quality)):0;
+ G.safety=Number.isFinite(Number(G.safety))?clamp(Number(G.safety)):0;
+ G.trust=Number.isFinite(Number(G.trust))?clamp(Number(G.trust)):0;
+ G.team=Number.isFinite(Number(G.team))?clamp(Number(G.team)):0;
+ G.risk=Number.isFinite(Number(G.risk))?clamp(Number(G.risk)):100;
  const costRatio=G.forecast/G.budget;const costScore=clamp(100-Math.max(0,costRatio-1)*170-Math.max(0,1-costRatio)*10);
  const scheduleScore=clamp(100-Math.max(0,100-G.progress)*2.2);
  const safetyScore=G.safety<25?0:G.safety;const qualityScore=G.quality<25?0:G.quality;

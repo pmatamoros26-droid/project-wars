@@ -177,6 +177,158 @@ function scheduleAnalysis(){
 }
 function advanceSchedule(decisionIndex){
  const s=G.schedule, tasks=s.activities, before=scheduleAnalysis();
- // Each management period represents approximately 4.5 working weeks.
- let time=0, step=.25, total= s.periodWeeks;
- const rate=Math.max(.45,Math.min(1.25,G.productivity/85)
+ // Simula el trabajo ejecutable durante las semanas del período.
+ const step=.25, total=Math.max(.25,Number(s.periodWeeks)||4.33);
+ const rate=Math.max(.45,Math.min(1.25,G.productivity/85));
+ let focus='general';
+ if(G.period===1)focus='engineering';
+ if(G.period===2)focus='procurement';
+ if(G.period===4||G.period===5)focus='construction';
+ if(G.period===7||G.period===8)focus='commissioning';
+ const choice=G.decisions[G.decisions.length-1]?.choiceIndex ?? 0;
+ let focusFactor=1;
+ if(focus==='engineering'&&decisionIndex===1)focusFactor=[1.08,.92,.78][choice] ?? 1;
+ if(focus==='procurement'&&decisionIndex===2)focusFactor=[1.08,.78,.98][choice] ?? 1;
+ if(focus==='construction'&&decisionIndex===4)focusFactor=[1.08,1.12,.72][choice] ?? 1;
+ const byTask=id=>tasks.find(t=>t.id===id);
+ let time=0, iterations=0;
+ const maxIterations=Math.ceil(total/step)+2;
+ while(time<total-1e-6 && iterations++<maxIterations){
+   const active=tasks.filter(t=>t.remaining>1e-6&&t.preds.every(pid=>{
+     const predecessor=byTask(pid); return predecessor && predecessor.remaining<=1e-6;
+   }));
+   // No executable work: stop safely instead of freezing the interface.
+   if(!active.length) break;
+   active.forEach(t=>{
+     let f=rate;
+     if((focus==='engineering'&&t.id==='B')||(focus==='procurement'&&t.id==='C')||(focus==='construction'&&['D','E'].includes(t.id))) f*=focusFactor;
+     if(G.team<40) f*=.85;
+     if(G.risk>70) f*=.92;
+     t.remaining=Math.max(0,t.remaining-step*f);
+   });
+   time+=step;
+ }
+ const after=scheduleAnalysis();
+ const complete=tasks.reduce((sum,t)=>sum+t.weight*(1-t.remaining/Math.max(.001,t.duration)),0);
+ G.progress=clamp(complete,0,100);
+ G.planned=clamp((s.elapsedWeeks+total)/s.baselineWeeks*100,0,100);
+ s.elapsedWeeks+=total;
+ const critical=after.rows.filter(t=>t.critical&&t.remaining>1e-6).map(t=>t.id);
+ s.history.push({period:G.period+1,forecastPeriods:after.forecastPeriods,critical});
+ return {before,after};
+}
+
+function phase(){return phaseNames[Math.min(G.period,phaseNames.length-1)]}
+function decisionForPeriod(){let idx=Math.min(G.period,decisions.length-1);return decisions[idx]}
+function render(){
+ $('periodLabel').textContent=`PERÍODO ${String(G.period+1).padStart(2,'0')} / ${G.duration}`;
+ $('phaseTitle').textContent=phase();$('contextPill').textContent=G.arg?`ARGENTINA MODE · ${G.ctx.label}`:'GLOBAL MODE';
+ $('timeline').innerHTML=Array.from({length:G.duration},(_,i)=>`<i class="${i<G.period?'done':i===G.period?'current':''}"></i>`).join('');
+ const metrics=[['Forecast',`$${fmt(G.forecast)}M`,'USD millones'],['Avance',`${fmt(G.progress)}%`,`Plan ${fmt(G.planned)}%`],['Calidad',`${Math.round(G.quality)}/100`,'Integridad de entrega'],['Seguridad',`${Math.round(G.safety)}/100`,'Control operacional'],['Confianza',`${Math.round(G.trust)}/100`,'Cliente / stakeholders']];
+ $('stats').innerHTML=metrics.map(m=>`<div class="stat"><small>${m[0]}</small><b>${m[1]}</b><em>${m[2]}</em></div>`).join('');
+ const d=decisionForPeriod();$('decisionTag').textContent=d.tag;$('decisionTitle').textContent=d.title;$('decisionText').textContent=d.text;
+ $('decisionCount').textContent=`Decisión ${G.period+1} de ${G.duration}`;
+ $('options').innerHTML=d.opts.map((o,i)=>`<button class="decision ${selected===i?'selected':''}" onclick="choose(${i})"><b>${String.fromCharCode(65+i)} · ${o.t}</b><span>${o.d}</span></button>`).join('');
+ $('confirmBtn').disabled=selected<0;$('decisionFeedback').innerHTML='';
+ $('controlRows').innerHTML=`<div class="row"><span>Presupuesto aprobado</span><b>$${fmt(G.budget)}M</b></div><div class="row"><span>Forecast final</span><b>$${fmt(G.forecast)}M</b></div><div class="row"><span>Costo incurrido</span><b>$${fmt(G.spent)}M</b></div><div class="row"><span>Avance real</span><b>${fmt(G.progress)}%</b></div><div class="row"><span>Avance planificado</span><b>${fmt(G.planned)}%</b></div><div class="row"><span>Productividad</span><b>${Math.round(G.productivity)}/100</b></div><div class="row"><span>Exposición de riesgo</span><b>${Math.round(G.risk)}/100</b></div>`;
+ const sa=scheduleAnalysis();
+ $('scheduleForecast').textContent=`Fin estimado: período ${Math.ceil(sa.forecastPeriods)}`;
+ $('scheduleSummary').innerHTML=`Duración restante estimada: <b>${fmt(sa.remainingWeeks)} semanas</b>. Ruta crítica: <b>${sa.rows.filter(t=>t.critical&&t.remaining>0.001).map(t=>t.id).join(' → ')||'completada'}</b>. Las actividades con holgura cero determinan la fecha final.`;
+ $('scheduleActivities').innerHTML=sa.rows.map(t=>`<div class="activity"><div class="activitytop"><b>${t.id} · ${t.name}</b><span class="tag" style="${t.critical&&t.remaining>0.001?'background:#512b39;color:#ff9baa':'background:#203a4b;color:#55d8e8'}">${t.remaining<=.001?'COMPLETA':t.critical?'CRÍTICA':`HOLGURA ${fmt(t.float)}s`}</span></div><div class="meter"><i style="width:${Math.max(0,Math.min(100,(1-t.remaining/t.duration)*100))}%"></i></div><div class="activitymeta"><span>${fmt(t.duration-t.remaining)} / ${fmt(t.duration)} semanas</span><span>${t.preds.length?'Depende de '+t.preds.join(', '):'Sin predecesoras'}</span></div></div>`).join('');
+ $('riskList').innerHTML=G.risks.sort((a,b)=>b.level-a.level).map(r=>`<div class="risk"><span><b>${r.name}</b><br><span class="muted">${r.owner}</span></span><b style="color:${r.level>65?'var(--red)':r.level>45?'var(--orange)':'var(--green)'}">${Math.round(r.level)}</b></div>`).join('');
+ $('eventLog').innerHTML=G.log.slice(-5).reverse().map(l=>`<div class="logitem"><b>${l.title}</b><small>${l.text}</small></div>`).join('')||'<span class="muted small">Todavía no hay eventos registrados.</span>';
+ $('periodReport').textContent=G.log.length?G.log[G.log.length-1].text:'Al confirmar tu decisión, se actualizará el estado del proyecto.';
+}
+function choose(i){selected=i;render()}
+function addLog(title,text){G.log.push({period:G.period+1,title,text})}
+function schedule(effect,reason){G.pending.push({at:G.period+effect.at,delta:{...effect},reason})}
+function applyDelta(e){
+ // Todos los efectos son opcionales: un evento puede modificar solo algunas métricas.
+ // Normalizamos valores ausentes/no numéricos para evitar que undefined propague NaN.
+ const n=(value)=>Number.isFinite(Number(value))?Number(value):0;
+ const cost=n(e.cost), progress=n(e.progress), quality=n(e.quality),
+       safety=n(e.safety), team=n(e.team), trust=n(e.trust), risk=n(e.risk);
+ G.forecast=n(G.forecast)+cost*(G.arg?G.ctx.cost:1);
+ G.spent=n(G.spent)+Math.max(0,cost*.28);
+ G.progress=n(G.progress)+progress;
+ G.quality=n(G.quality)+quality;
+ G.safety=n(G.safety)+safety;
+ G.team=n(G.team)+team;
+ G.trust=n(G.trust)+trust;
+ G.risk=n(G.risk)+risk;
+ G.productivity=n(G.productivity)+(progress>1?1:-.5)+team*.3;
+ G.quality=clamp(G.quality);G.safety=clamp(G.safety);G.team=clamp(G.team);
+ G.trust=clamp(G.trust);G.risk=clamp(G.risk);G.productivity=clamp(G.productivity);
+ G.progress=clamp(G.progress,0,110);G.forecast=Math.max(1,G.forecast);
+}
+function resolveDeferred(){
+ const due=G.pending.filter(p=>p.at===G.period);G.pending=G.pending.filter(p=>p.at!==G.period);
+ due.forEach(p=>{applyDelta(p.delta);addLog('Efecto diferido',p.reason)});
+}
+function maybeEvent(){
+ if(!G.arg)return;
+ const probability={stable:.12,volatile:.28,critical:.42,opportunity:.2}[G.context];
+ let roll=(Math.sin((G.seed+G.period*7919)*.000013)*10000)%1;roll=Math.abs(roll);
+ if(roll>probability)return;
+ const pool=[
+ {id:'fx',title:'Presión cambiaria sobre componentes importados',text:'El proveedor actualiza el precio de componentes importados. La exposición se concentra en equipos pendientes.',delta:{cost:.35,progress:-1,risk:3},risk:'Demora de equipos críticos'},
+ {id:'supply',title:'Proveedor informa demora de fabricación',text:'Un componente de tablero no estará disponible en la fecha prevista. La fecha de entrega requiere mitigación.',delta:{cost:.25,progress:-2,risk:7},risk:'Demora de equipos críticos'},
+ {id:'weather',title:'Ventana climática adversa en Neuquén',text:'Las condiciones de acceso reducen temporalmente la productividad de un frente de obra.',delta:{cost:.1,progress:-1,team:-1},risk:'Productividad de contratistas'},
+ {id:'opportunity',title:'Oportunidad de compra consolidada',text:'Se abre una ventana para consolidar compras y reducir costos logísticos.',delta:{cost:-.25,progress:1,risk:-2},risk:'Demora de equipos críticos'},
+ {id:'labor',title:'Disponibilidad limitada de cuadrillas',text:'Un contratista informa menor disponibilidad de personal para el próximo período.',delta:{cost:.15,progress:-2,team:-2,risk:4},risk:'Productividad de contratistas'}
+ ].filter(x=>!G.eventUsed.includes(x.id));
+ if(!pool.length)return;const ev=pool[Math.floor(roll*pool.length)%pool.length];G.eventUsed.push(ev.id);applyDelta(ev.delta);const r=G.risks.find(x=>x.name===ev.risk);if(r)r.level=clamp(r.level+5);addLog(ev.title,ev.text);
+}
+function confirmDecision(){
+ if(selected<0 || !G || G.ended)return;
+ const confirmButton=$('confirmBtn'); if(confirmButton){confirmButton.disabled=true;confirmButton.textContent='PROCESANDO…';}
+ const d=decisionForPeriod(),o=d.opts[selected];applyDelta(o.e);schedule(o.delay,o.delay.reason);
+ G.decisions.push({period:G.period+1,phase:phase(),title:d.title,choice:o.t,reason:o.d,choiceIndex:selected});
+ addLog('Decisión: '+o.t,`Impacto inicial aplicado. Efecto diferido programado para el período ${G.period+o.delay.at+1}.`);
+ resolveDeferred();G.planned=clamp((G.period+1)/G.duration*100,0,100);
+ if(G.period===2&&G.arg)maybeEvent();else if(G.period>2)maybeEvent();
+ // Baseline progress curve and period cost burn; planned work accelerates through execution.
+ const scheduleResult=advanceSchedule(selected);
+ G.spent+=G.budget/G.duration*.62;
+ G.forecast=Math.max(G.forecast,G.spent+(G.budget-G.spent)*(.94+(G.risk/100)*.25));
+ // Context risk drift, risk responses and performance effects
+ if(G.arg&&G.context==='critical'){G.risk=clamp(G.risk+1.5);G.forecast+=.08}
+ if(G.team<40){G.productivity=clamp(G.productivity-2);G.quality=clamp(G.quality-1)}
+ G.risks.forEach(r=>{r.level=clamp(r.level+(G.risk>60?1:-.5))});
+ const sched=scheduleAnalysis();const report=`${o.t}. ${o.d} Cronograma actualizado: ${fmt(sched.remainingWeeks)} semanas restantes; fecha estimada de término en el período ${Math.ceil(sched.forecastPeriods)}. Forecast: USD ${fmt(G.forecast)}M; avance ponderado: ${fmt(G.progress)}%.`;
+ addLog('Cierre del período',report);
+ $('decisionFeedback').innerHTML=`<div class="alert good"><b>Decisión registrada.</b><br>${report}</div>`;
+ selected=-1;G.period++;localStorage.setItem('pw30',JSON.stringify(G));
+ if(G.period>=G.duration){finish();return}
+ render();window.scrollTo(0,0);
+}
+function saveAndExit(){localStorage.setItem('pw30',JSON.stringify(G));show('home');$('saveHint').textContent='Partida guardada. Podés reanudarla cuando quieras.'}
+function abandonCampaign(){if(confirm('¿Seguro que querés abandonar esta campaña? Se conservará la última partida guardada.'))show('home')}
+function finish(){
+ G.ended=true;G.progress=clamp(G.progress);G.planned=100;localStorage.setItem('pw30',JSON.stringify(G));
+ G.forecast=Number.isFinite(Number(G.forecast))?Number(G.forecast):G.budget;
+ G.budget=Number.isFinite(Number(G.budget))&&G.budget>0?Number(G.budget):25;
+ G.quality=Number.isFinite(Number(G.quality))?clamp(Number(G.quality)):0;
+ G.safety=Number.isFinite(Number(G.safety))?clamp(Number(G.safety)):0;
+ G.trust=Number.isFinite(Number(G.trust))?clamp(Number(G.trust)):0;
+ G.team=Number.isFinite(Number(G.team))?clamp(Number(G.team)):0;
+ G.risk=Number.isFinite(Number(G.risk))?clamp(Number(G.risk)):100;
+ const costRatio=G.forecast/G.budget;const costScore=clamp(100-Math.max(0,costRatio-1)*170-Math.max(0,1-costRatio)*10);
+ const scheduleScore=clamp(100-Math.max(0,100-G.progress)*2.2);
+ const safetyScore=G.safety<25?0:G.safety;const qualityScore=G.quality<25?0:G.quality;
+ const score=Math.round(costScore*.2+scheduleScore*.2+qualityScore*.2+safetyScore*.2+G.trust*.1+G.team*.05+(100-G.risk)*.05);
+ const metrics=[['Forecast',`$${fmt(G.forecast)}M`,'USD millones'],['Desvío CAPEX',`${fmt((G.forecast/G.budget-1)*100)}%`,'vs. presupuesto'],['Avance',`${fmt(G.progress)}%`,'avance final'],['Calidad',`${Math.round(G.quality)}/100`,'indicador'],['Seguridad',`${Math.round(G.safety)}/100`,'indicador']];
+ $('finalStats').innerHTML=metrics.map(m=>`<div class="stat"><small>${m[0]}</small><b>${m[1]}</b><em>${m[2]}</em></div>`).join('');
+ $('finalScore').textContent=score;$('rating').textContent=score>=85?'Project Leader':score>=70?'PM competente':score>=55?'Entrega con desvíos':'Proyecto en recuperación';
+ $('ratingText').textContent=score>=85?'Gestión equilibrada, anticipación y control sostenido.':score>=70?'Buen desempeño general, con oportunidades concretas de mejora.':score>=55?'Se alcanzaron resultados parciales, pero hubo desvíos que requieren atención.':'Los indicadores reflejan problemas sistémicos que deben abordarse antes de una nueva ejecución.';
+ const finalSchedule=scheduleAnalysis();$('resultLead').textContent=`${G.name}, completaste la campaña de instalación de superficie Oil & Gas en Neuquén. El resultado integra costo, cronograma por ruta crítica, calidad, seguridad, confianza, equipo y exposición de riesgo.`;
+ const weakest=[['Costo',costScore],['Cronograma',scheduleScore],['Calidad',qualityScore],['Seguridad',safetyScore],['Confianza del cliente',G.trust],['Equipo',G.team],['Riesgos',100-G.risk]].sort((a,b)=>a[1]-b[1])[0];
+ $('diagnosis').innerHTML=`<p>La dimensión más comprometida fue <b>${weakest[0]}</b> (${Math.round(weakest[1])}/100).</p><p>El forecast final equivale al ${fmt(costRatio*100)}% del presupuesto aprobado. La exposición de riesgo termina en ${Math.round(G.risk)}/100.</p><p>El cronograma estima ${fmt(finalSchedule.forecastWeeks)} semanas totales y una finalización alrededor del período ${Math.ceil(finalSchedule.forecastPeriods)}.</p>`;
+ const worst=G.decisions.find(x=>/solapar|energizar para cumplir|congelar compras|diferir registros/i.test(x.choice));
+ $('lesson').textContent=worst?`Revisá la decisión “${worst.choice}”. Su beneficio inmediato puede haber trasladado riesgo hacia etapas posteriores. Una buena gestión no elimina toda incertidumbre: la identifica, asigna responsables y prepara respuestas.`:`La principal oportunidad está en fortalecer la anticipación y la gestión de interfaces. Revisá qué decisiones ayudaron a sostener calidad, seguridad y confianza sin deteriorar el forecast.`;
+ $('finalLog').innerHTML=G.decisions.map(d=>`<div class="logitem"><b>Período ${d.period} · ${d.phase}</b><small>${d.title}<br><strong>${d.choice}</strong> — ${d.reason}</small></div>`).join('');
+ G.score=score;localStorage.setItem('pw30',JSON.stringify(G));show('results');
+}
+function exportSave(){const blob=new Blob([JSON.stringify(G,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='project-wars-campana.json';a.click();URL.revokeObjectURL(a.href)}
+</script>
+</body></html>

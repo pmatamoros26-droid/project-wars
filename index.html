@@ -267,6 +267,7 @@ function resolveDeferred(){
 }
 function maybeEvent(){
  if(!G.arg)return;
+ if(!Array.isArray(G.eventUsed))G.eventUsed=[];
  const probability={stable:.12,volatile:.28,critical:.42,opportunity:.2}[G.context];
  let roll=(Math.sin((G.seed+G.period*7919)*.000013)*10000)%1;roll=Math.abs(roll);
  if(roll>probability)return;

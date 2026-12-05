@@ -1,381 +1,376 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1220">
-<title>PROJECT WARS 3.0 — Argentina Mode</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROJECT WARS — Simulador de gestión de proyectos</title>
 <style>
-:root{--bg:#0b1220;--panel:#131f31;--panel2:#19283d;--line:#2a3d58;--text:#eef4ff;--muted:#9aabc2;--cyan:#55d8e8;--orange:#ffad66;--green:#55d69a;--red:#ff6f83;--yellow:#f4d36c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1a3b50 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1220px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0 18px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),#3685b5);display:grid;place-items:center;color:#06121d;font-weight:1000;font-size:18px}.brand b{letter-spacing:2px;font-size:18px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px}.badge{border:1px solid #31516a;color:var(--cyan);border-radius:30px;padding:6px 11px;font-size:11px;font-weight:800;letter-spacing:1px}.screen{display:none;padding:22px 0}.screen.active{display:block}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;padding:32px 0}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:900;text-transform:uppercase}.hero h1{font-size:clamp(36px,6vw,68px);line-height:.98;margin:12px 0}.hero h1 span{color:var(--cyan)}.lead{color:var(--muted);max-width:700px;font-size:17px}.heroart{min-height:230px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#142c40,#111a2a);padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.arttop{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:1px}.bars{height:125px;display:flex;align-items:end;gap:10px}.bars i{display:block;flex:1;border-radius:6px 6px 0 0;background:linear-gradient(var(--cyan),#24618a);opacity:.85}.bars i:nth-child(1){height:35%}.bars i:nth-child(2){height:53%}.bars i:nth-child(3){height:45%}.bars i:nth-child(4){height:72%}.bars i:nth-child(5){height:60%}.bars i:nth-child(6){height:90%}.bars i:nth-child(7){height:78%}.artbottom{font-size:11px;color:var(--muted);letter-spacing:2px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,var(--panel),#101a29);border:1px solid var(--line);border-radius:17px;padding:18px;margin:12px 0}.card h3{margin:5px 0 8px}.muted{color:var(--muted)}.small{font-size:12px}.btn{background:var(--cyan);color:#06131e;font-weight:900;border-radius:10px;padding:12px 17px;letter-spacing:.3px}.btn.secondary{background:#25364d;color:var(--text);border:1px solid #3b506d}.btn.orange{background:var(--orange);color:#241407}.btn.danger{background:#542a39;color:#ffdce3}.btn:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.field{margin:15px 0}.field label{display:block;color:var(--muted);font-size:12px;font-weight:800;margin-bottom:7px}.field input,.field select{width:100%;background:#0d1726;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px}.field input[type=checkbox]{width:auto}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.sectionhead h2{margin:0}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}.stat b{font-size:22px}.stat em{display:block;font-style:normal;font-size:11px;color:var(--muted)}.layout{display:grid;grid-template-columns:1.35fr .65fr;gap:14px}.decision{display:block;width:100%;text-align:left;background:#17263a;border:1px solid #30445e;border-radius:12px;padding:13px;margin:9px 0;color:var(--text)}.decision:hover,.decision.selected{border-color:var(--cyan);background:#183448}.decision b{display:block}.decision span{display:block;color:var(--muted);font-size:12px;margin-top:4px}.tag{display:inline-block;padding:4px 8px;border-radius:6px;background:#203a4b;color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:1px}.meter{height:8px;background:#0a1421;border-radius:20px;overflow:hidden;margin-top:7px}.meter i{display:block;height:100%;background:var(--cyan);width:0}.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #26364b;padding:9px 0;font-size:13px}.row:last-child{border:0}.alert{border-left:3px solid var(--orange);padding:10px 12px;background:#2b241c;border-radius:0 9px 9px 0;margin:10px 0}.good{border-color:var(--green);background:#152b27}.bad{border-color:var(--red);background:#2b1c27}.hidden{display:none!important}.timeline{display:flex;gap:5px;margin:10px 0}.timeline i{height:7px;flex:1;background:#293b52;border-radius:8px}.timeline i.done{background:var(--green)}.timeline i.current{background:var(--cyan)}.logitem{border-left:2px solid #36536d;padding:5px 0 9px 12px;margin:8px 0}.logitem b{display:block;font-size:13px}.logitem small{color:var(--muted)}.footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 0}.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 9px;color:var(--muted);font-size:11px}.risk{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #26364b;font-size:12px}.risk:last-child{border:0}.activity{padding:10px 0;border-bottom:1px solid #26364b}.activity:last-child{border:0}.activitytop{display:flex;justify-content:space-between;gap:8px;font-size:12px}.activitytop b{font-size:12px}.activitymeta{font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;margin-top:4px}.activity .meter{height:6px}
-@media(max-width:800px){.hero,.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats .stat:last-child{grid-column:span 2}.wrap{padding:13px}.hero{padding:20px 0}.heroart{min-height:170px}}
-@media print{body{background:white;color:#111}.card,.stat{background:white;color:#111;border:1px solid #bbb}.muted,.stat small{color:#444}.top,.actions,.footer{display:none!important}.screen{display:none!important}#results{display:block!important}}
+:root{--bg:#090e18;--panel:#111a29;--panel2:#172337;--line:#26364e;--text:#eef4ff;--muted:#91a2bb;--cyan:#58d6e8;--orange:#ff9c53;--green:#54d69a;--red:#ff667c;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#17334a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:8px 0 20px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#3174a8);display:grid;place-items:center;color:#07121d;font-weight:1000;font-size:19px}.brand b{letter-spacing:2px;font-size:18px}.brand small{display:block;color:var(--muted);letter-spacing:.4px}.pill{border:1px solid #31516b;border-radius:99px;padding:6px 11px;color:#9feaf2;font-size:12px;letter-spacing:.7px}.hero{padding:46px 0 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,68px);line-height:.98;letter-spacing:-2px;margin:13px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:650px;font-size:17px}.heroart{min-height:220px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#172b40,#0d1725 70%);position:relative;overflow:hidden;padding:24px;box-shadow:var(--shadow)}.heroart:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #58d6e833;border-radius:50%;right:-25px;top:-40px;box-shadow:0 0 0 28px #58d6e80b,0 0 0 58px #58d6e807}.arttitle{font-size:12px;color:var(--muted);letter-spacing:1.5px}.bars{display:flex;gap:8px;align-items:end;height:110px;margin-top:25px}.bars i{display:block;width:13%;border-radius:7px 7px 2px 2px;background:linear-gradient(var(--cyan),#23618a);opacity:.9}.bars i:nth-child(1){height:40%}.bars i:nth-child(2){height:75%}.bars i:nth-child(3){height:55%}.bars i:nth-child(4){height:95%;background:linear-gradient(var(--orange),#a94e36)}.bars i:nth-child(5){height:68%}.bars i:nth-child(6){height:84%}.artfoot{position:absolute;bottom:20px;right:22px;color:var(--muted);font-size:11px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(160deg,#142136,#101827);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow)}.card h3{margin:8px 0 5px}.card p{color:var(--muted);margin:0}.icon{font-size:25px}.section{margin:26px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:14px}.sectionhead h2{margin:0;font-size:22px}.sectionhead small{color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.btn{background:var(--cyan);color:#07141d;font-weight:850;border-radius:10px;padding:12px 17px;box-shadow:0 7px 20px #58d6e822}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:#1c2a3e;color:var(--text);border:1px solid var(--line);box-shadow:none}.btn.orange{background:var(--orange);color:#1b1008}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.6px;text-transform:uppercase}.field input,.field select{background:#0b1421;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}.mode{display:flex;gap:8px;flex-wrap:wrap}.mode button{background:#0b1421;color:var(--muted);border:1px solid var(--line);padding:10px 14px;border-radius:10px}.mode button.active{border-color:var(--cyan);color:var(--cyan);background:#102a37}.screen{display:none}.screen.active{display:block}.gamehead{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin:24px 0}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.stat{background:#0d1725;border:1px solid var(--line);border-radius:12px;padding:12px}.stat small{color:var(--muted);display:block;font-size:11px}.stat b{font-size:22px}.meter{height:5px;background:#26364e;border-radius:8px;margin-top:7px;overflow:hidden}.meter i{height:100%;display:block;background:var(--cyan)}.scenario{display:grid;grid-template-columns:1fr 290px;gap:15px}.brief{background:linear-gradient(145deg,#17263a,#101a29);border:1px solid var(--line);border-radius:17px;padding:22px}.brief h2{font-size:26px;margin:8px 0}.brief p{color:#c1ccdc}.tag{display:inline-block;border:1px solid #36506b;border-radius:6px;padding:4px 8px;color:#a9dce9;font-size:11px;font-weight:800;letter-spacing:.7px}.choice{display:block;width:100%;text-align:left;background:#0c1624;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;color:var(--text)}.choice:hover,.choice.selected{border-color:var(--cyan);background:#102839}.choice strong{color:var(--cyan);margin-right:8px}.choice small{display:block;color:var(--muted);margin:5px 0 0 24px}.sidebox{background:#101a29;border:1px solid var(--line);border-radius:17px;padding:17px;height:max-content}.timer{font-size:38px;font-weight:900;color:var(--orange);font-variant-numeric:tabular-nums}.result{border:1px solid #365b54;background:#10251f;border-radius:13px;padding:15px;margin-top:14px}.result.bad{border-color:#69404b;background:#28171e}.result h3{margin:0 0 5px}.result p{margin:4px 0;color:#c2d0dc}.rankrow{display:grid;grid-template-columns:50px 1fr 70px;gap:10px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}.rankrow:last-child{border:0}.ranknum{font-weight:900;color:var(--orange);font-size:20px}.hidden{display:none!important}.muted{color:var(--muted)}.notice{border:1px solid #695632;background:#2b2417;color:#f2d6a2;padding:12px;border-radius:10px;font-size:13px}.footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px;margin-top:35px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e8f8ff;color:#07141d;padding:11px 16px;border-radius:10px;font-weight:800;box-shadow:var(--shadow);display:none;z-index:5}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.scenario{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats .stat:last-child{grid-column:span 2}.wrap{padding:15px}.hero{padding-top:30px}.top{align-items:flex-start}.pill{white-space:nowrap}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div class="mark">PW</div><div><b>PROJECT WARS</b><small>SIMULADOR DE DIRECCIÓN DE PROYECTOS · 3.0 ALPHA</small></div></div><div class="badge">ARGENTINA MODE</div></header>
+<header class="top"><div class="brand"><div class="mark">PW</div><div><b>PROJECT WARS</b><small>SIMULADOR DE DECISIONES · V 1.2</small></div></div><div class="pill">● SISTEMA DE ENTRENAMIENTO</div></header>
 
 <section id="home" class="screen active">
- <div class="hero"><div><div class="eyebrow">Gestionar proyectos es difícil. Gestionarlos en Argentina es otro nivel.</div><h1>EL PROYECTO<br>ESTÁ EN <span>TUS MANOS.</span></h1><p class="lead">Dejá de responder preguntas aisladas. Dirigí un proyecto durante todo su ciclo de vida, tomá decisiones bajo incertidumbre y enfrentá las consecuencias de lo que elegiste.</p><div class="actions"><button class="btn" onclick="show('setup')">INICIAR CAMPAÑA →</button><button class="btn secondary" onclick="resumeGame()">REANUDAR PARTIDA</button><button class="btn secondary" onclick="showRules()">CÓMO SE JUEGA</button></div><div class="small muted" id="saveHint">Guardado automático local disponible.</div></div><div class="heroart"><div class="arttop"><span>PROJECT CONTROL / LIVE</span><span>NEUQUÉN · AR</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="artbottom">PLAN · DECIDE · CONTROL · DELIVER</div></div></div>
- <div class="sectionhead"><h2>Tu primera campaña</h2><span class="pill">Campaña 01 · Oil & Gas</span></div>
- <div class="grid"><div class="card"><div class="eyebrow">01 / Alcance</div><h3>Instalación de superficie</h3><p class="muted">Ingeniería, procurement, construcción, precomisionado, commissioning y handover.</p></div><div class="card"><div class="eyebrow">02 / Contexto</div><h3>Neuquén · Argentina</h3><p class="muted">Tipo de cambio, inflación, importaciones, proveedores, contratos, clima y logística.</p></div><div class="card"><div class="eyebrow">03 / Desafío</div><h3>12 períodos de gestión</h3><p class="muted">Presupuesto, cronograma, calidad, seguridad, equipo y confianza del cliente.</p></div></div>
+<div class="hero"><div><div class="eyebrow">La gestión se demuestra decidiendo</div><h1>EL PROYECTO<br>ESTÁ EN <span>TUS MANOS.</span></h1><p>Enfrentá situaciones reales de gestión, elegí bajo presión y descubrí cómo tus decisiones impactan en el plazo, el costo, la calidad, la seguridad y los interesados.</p><div class="actions"><button class="btn" onclick="go('setup')">INICIAR SIMULACIÓN →</button><button class="btn secondary" onclick="showRules()">CÓMO SE JUEGA</button><button class="btn orange" onclick="openOnline()">MULTIJUGADOR ONLINE ↗</button></div></div><div class="heroart"><div class="arttitle">PROJECT PERFORMANCE / LIVE</div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="artfoot">PLAN · DECIDE · DELIVER</div></div></div>
+<div class="section"><div class="sectionhead"><h2>Elegí tu campo de batalla</h2><small>Escenarios iniciales disponibles</small></div><div class="grid">
+<div class="card"><div class="icon">⚡</div><h3>Proyectos eléctricos</h3><p>Ingeniería, montaje, energización, contratistas y puesta en marcha.</p></div>
+<div class="card"><div class="icon">🏭</div><h3>Oil & Gas</h3><p>Instalaciones de superficie, producción, interfaces y operaciones.</p></div>
+<div class="card"><div class="icon">🧭</div><h3>Gestión transversal</h3><p>Alcance, cronograma, presupuesto, riesgos y liderazgo.</p></div>
+</div></div>
+<div class="notice">Versión de prueba: las partidas individuales y por equipos en un mismo dispositivo funcionan localmente. La sincronización multijugador entre distintos celulares se conecta en una siguiente etapa mediante Firebase.</div>
 </section>
 
 <section id="setup" class="screen">
- <div class="sectionhead"><div><div class="eyebrow">Nueva campaña</div><h2>Configuración del proyecto</h2></div><button class="btn secondary" onclick="show('home')">← Inicio</button></div>
- <div class="card">
-  <div class="grid">
-   <div class="field"><label>Nombre del Project Manager</label><input id="pmName" maxlength="24" value="Project Manager"></div>
-   <div class="field"><label>Perfil de contexto argentino</label><select id="context"><option value="volatile">Volátil — incertidumbre elevada</option><option value="stable">Estable — mayor previsibilidad</option><option value="critical">Crítico — restricciones simultáneas</option><option value="opportunity">Oportunidad — condiciones favorables</option></select></div>
-   <div class="field"><label>Dificultad</label><select id="difficulty"><option value="realistic">Realista</option><option value="expert">Experto</option></select></div>
-  </div>
-  <div class="grid">
-   <div class="field"><label>Presupuesto aprobado (USD millones)</label><input id="budgetInput" type="number" min="5" max="100" value="25"></div>
-   <div class="field"><label>Plazo objetivo (períodos)</label><select id="duration"><option value="12">12 períodos</option><option value="10">10 períodos — intensivo</option></select></div>
-   <div class="field"><label>Argentina Mode</label><select id="argMode"><option value="on">Activado</option><option value="off">Desactivado — contexto global</option></select></div>
-  </div>
-  <div class="alert">Escenario ficticio de entrenamiento. Los perfiles económicos y las probabilidades son parámetros de simulación, no pronósticos de la coyuntura argentina.</div>
-  <div class="actions"><button class="btn" onclick="startCampaign()">CREAR PROYECTO Y COMENZAR →</button></div>
- </div>
+<div class="sectionhead"><div><div class="eyebrow">Configuración de partida</div><h2>Prepará tu simulación</h2><small>Definí modalidad, escenario y participantes.</small></div><button class="btn secondary" onclick="go('home')">← Volver</button></div>
+<div class="card">
+<div class="field"><label>Modalidad</label><div class="mode"><button id="modeSolo" class="active" onclick="setMode('solo')">Individual</button><button id="modeTeams" onclick="setMode('teams')">Por equipos</button></div></div>
+<div class="field"><label>Escenario</label><select id="scenario"><option value="electrico">Construcción de instalación eléctrica</option><option value="oilgas">Desarrollo de instalación Oil & Gas</option><option value="general">Proyecto de infraestructura</option></select></div>
+<div id="soloFields"><div class="field"><label>Nombre del Project Manager</label><input id="playerName" maxlength="24" value="Project Manager"></div></div>
+<div id="teamFields" class="hidden"><div class="field"><label>Nombre de los equipos (separados por coma)</label><input id="teamNames" value="Equipo Alfa, Equipo Beta" maxlength="100"></div><div class="field"><label>Tiempo por decisión</label><select id="timeLimit"><option value="90">90 segundos</option><option value="60">60 segundos</option><option value="120">120 segundos</option><option value="0">Sin límite</option></select></div></div>
+<div class="field"><label>Nivel de dificultad</label><select id="difficulty"><option value="realista">Realista</option><option value="experto">Experto</option></select></div>
+<div class="actions"><button class="btn" onclick="startGame()">CREAR PARTIDA Y JUGAR →</button></div>
+</div>
 </section>
 
-<section id="game" class="screen">
- <div class="sectionhead"><div><div class="eyebrow" id="periodLabel">PERÍODO 01 / 12</div><h2 id="phaseTitle">Planificación</h2><small class="muted" id="projectSub">Instalación de superficie Oil & Gas · Neuquén</small></div><div class="pill" id="contextPill">ARGENTINA MODE · VOLÁTIL</div></div>
- <div class="timeline" id="timeline"></div>
- <div class="stats" id="stats"></div>
- <div class="layout">
-  <div>
-   <div class="card"><div class="sectionhead"><span class="tag" id="decisionTag">DECISIÓN DE GESTIÓN</span><span class="pill" id="decisionCount">Decisión 1 de 1</span></div><h2 id="decisionTitle">Decisión</h2><p class="muted" id="decisionText"></p><div id="options"></div><div class="actions"><button class="btn" id="confirmBtn" disabled onclick="confirmDecision()">CONFIRMAR DECISIÓN →</button></div><div id="decisionFeedback"></div></div>
-   <div class="card"><div class="sectionhead"><div><div class="eyebrow">Schedule control</div><h3>Ruta crítica y actividades</h3></div><span class="pill" id="scheduleForecast">Forecast: —</span></div><div id="scheduleSummary" class="muted small"></div><div id="scheduleActivities"></div></div>
-   <div class="card"><div class="eyebrow">Reporte del período</div><div id="periodReport" class="muted small">Al confirmar tu decisión, se actualizará el estado del proyecto.</div></div>
-  </div>
-  <aside>
-   <div class="card"><div class="eyebrow">Project Controls</div><div id="controlRows"></div></div>
-   <div class="card"><div class="eyebrow">Riesgos principales</div><div id="riskList"></div></div>
-   <div class="card"><div class="eyebrow">Bitácora</div><div id="eventLog"></div></div>
-  </aside>
- </div>
- <div class="actions"><button class="btn secondary" onclick="saveAndExit()">GUARDAR Y SALIR</button><button class="btn danger" onclick="abandonCampaign()">ABANDONAR CAMPAÑA</button></div>
+<section id="play" class="screen">
+<div class="gamehead"><div><div class="eyebrow" id="roundLabel">RONDA 01 / 03</div><h2 id="gameTitle" style="margin:3px 0">Escenario</h2><small class="muted" id="teamLabel">Participante</small></div><div><span class="tag" id="domainTag">PROYECTOS ELÉCTRICOS</span></div></div>
+<div class="stats" id="stats"></div>
+<div class="scenario"><div class="brief"><div class="tag" id="topicTag">CRONOGRAMA</div><h2 id="caseTitle"></h2><p id="caseText"></p><div class="muted" style="font-size:12px;margin:16px 0 8px">SELECCIONÁ UNA DECISIÓN</div><div id="choices"></div><button id="submitChoice" class="btn" disabled onclick="submitDecision()">CONFIRMAR DECISIÓN →</button><div id="feedback"></div></div>
+<aside class="sidebox"><div class="eyebrow">Tiempo restante</div><div class="timer" id="timer">01:30</div><div class="meter"><i id="timebar" style="width:100%"></i></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="eyebrow">Estado de la misión</div><p id="missionStatus">Decisiones pendientes: 3</p><p class="muted" style="font-size:13px">Tus elecciones modifican los indicadores generales del proyecto. No existe una respuesta perfecta: importa el equilibrio y la justificación.</p><div class="notice" style="margin-top:16px">Consejo: pensá en impactos secundarios, riesgos y compromisos antes de decidir.</div></aside></div>
 </section>
 
 <section id="results" class="screen">
- <div class="eyebrow">Campaña completada</div><h1 style="font-size:clamp(34px,6vw,58px);margin:8px 0">PROJECT <span style="color:var(--cyan)">DELIVERED.</span></h1><p class="lead" id="resultLead"></p>
- <div class="stats" id="finalStats"></div>
- <div class="grid"><div class="card"><div class="eyebrow">Puntaje integral</div><div id="finalScore" style="font-size:54px;font-weight:950;color:var(--cyan)">0</div><h3 id="rating"></h3><p class="muted" id="ratingText"></p></div><div class="card"><div class="eyebrow">Diagnóstico ejecutivo</div><div id="diagnosis"></div></div><div class="card"><div class="eyebrow">Lección principal</div><div id="lesson"></div></div></div>
- <div class="card"><div class="sectionhead"><h2>Historial de decisiones</h2><button class="btn secondary" onclick="window.print()">IMPRIMIR INFORME</button></div><div id="finalLog"></div></div>
- <div class="actions"><button class="btn" onclick="show('setup')">NUEVA CAMPAÑA</button><button class="btn secondary" onclick="exportSave()">EXPORTAR PARTIDA JSON</button><button class="btn secondary" onclick="show('home')">INICIO</button></div>
+<div class="eyebrow">Misión completada</div><h1 style="font-size:42px;margin:8px 0">RESULTADO DE <span style="color:var(--cyan)">LA PARTIDA</span></h1><p class="muted" id="resultSubtitle"></p><div class="stats" id="finalStats"></div>
+<div class="grid section" style="grid-template-columns:1fr 1fr"><div class="card"><div class="eyebrow">Puntaje final</div><div style="font-size:54px;font-weight:950;color:var(--cyan)" id="finalScore">0</div><p id="performanceText"></p></div><div class="card"><div class="eyebrow">Diagnóstico</div><h3 id="diagnosis"></h3><p id="diagnosisText"></p></div></div>
+<div class="card section"><div class="sectionhead"><h2>Ranking de la partida</h2><small>Ordenado por desempeño</small></div><div id="ranking"></div></div>
+<div class="card section"><h2>Bitácora de decisiones</h2><div id="log"></div></div>
+<div class="actions"><button class="btn" onclick="go('setup')">JUGAR OTRA PARTIDA</button><button class="btn secondary" onclick="go('home')">VOLVER AL INICIO</button><button class="btn secondary" onclick="window.print()">IMPRIMIR RESULTADOS</button></div>
 </section>
 
-<section id="rules" class="screen">
- <div class="sectionhead"><h2>Cómo se juega</h2><button class="btn secondary" onclick="show('home')">Volver</button></div>
- <div class="card"><h3>Tu objetivo</h3><p>Entregar el proyecto equilibrando costo, plazo, alcance, calidad, seguridad, equipo y confianza del cliente. No alcanza con terminar rápido o gastar poco: las decisiones tienen efectos secundarios.</p><h3>Consecuencias con memoria</h3><p>Algunas decisiones impactan inmediatamente. Otras generan compromisos, riesgos o efectos que se activan en períodos posteriores. El motor mantiene un historial de las causas.</p><h3>Argentina Mode</h3><p>El contexto modifica la exposición a inflación, tipo de cambio, importaciones, proveedores, contratos y logística. Podés desactivarlo para comparar una campaña con condiciones globales más estables.</p><h3>Evaluación</h3><p>La seguridad y la calidad son condiciones críticas. Un gran resultado económico no compensa una falla grave en estos ámbitos.</p><div class="alert">Esta versión 3.0 Alpha incluye campaña individual, motor de consecuencias, riesgos, eventos, controles y guardado local. El multijugador online requiere una etapa posterior de endurecimiento y validación del backend.</div></div>
+
+<section id="onlineLobby" class="screen">
+ <div class="sectionhead"><div><div class="eyebrow">Multijugador online</div><h2 id="onlineHeading">Sala de juego</h2><small id="onlineSub" class="muted">Conectando con Firebase</small></div><button class="btn secondary" onclick="leaveOnline()">Salir</button></div>
+ <div class="card">
+  <div class="eyebrow">Código de sala</div><div id="roomCodeDisplay" style="font-size:38px;font-weight:950;letter-spacing:7px;color:var(--cyan)">------</div>
+  <p class="muted">Compartí este código con los participantes. Todos deben abrir la misma página publicada.</p>
+  <div id="onlinePlayers" style="margin:15px 0"></div>
+  <div id="hostControls" class="actions hidden"><button class="btn" onclick="startOnlineGame()">INICIAR PARTIDA →</button></div>
+  <div id="guestWaiting" class="notice hidden">Esperando que el anfitrión inicie la partida…</div>
+ </div>
 </section>
-<div class="footer">PROJECT WARS 3.0 ALPHA · Simulación educativa · No reemplaza herramientas profesionales de planificación ni procedimientos de seguridad.</div>
+<section id="onlineGame" class="screen">
+ <div class="gamehead"><div><div class="eyebrow" id="onlineRoundLabel">RONDA 01 / 03</div><h2 id="onlineCaseTitle" style="margin:3px 0"></h2><small id="onlinePlayerLabel" class="muted"></small></div><span class="tag" id="onlineTopic"></span></div>
+ <div class="stats" id="onlineStats"></div>
+ <div class="card section"><p id="onlineCaseText"></p><div id="onlineChoices"></div><button id="onlineSubmit" class="btn" disabled onclick="submitOnlineDecision()">ENVIAR DECISIÓN →</button><div id="onlineFeedback"></div></div>
+ <div class="card"><div class="sectionhead"><h3>Estado de la ronda</h3><small id="onlineProgress"></small></div><div id="onlineVotes"></div><div id="onlineHostNext" class="actions hidden"><button class="btn orange" onclick="advanceOnlineRound()">CERRAR RONDA Y CONTINUAR →</button></div></div>
+</section>
+<section id="onlineResults" class="screen">
+ <div class="eyebrow">Partida online completada</div><h1 style="font-size:42px;margin:8px 0">RESULTADOS <span style="color:var(--cyan)">FINALES</span></h1>
+ <div class="card section"><div id="onlineRanking"></div></div>
+ <div class="actions"><button class="btn" onclick="leaveOnline()">VOLVER AL INICIO</button></div>
+</section>
+<div id="onlineModal" style="display:none;position:fixed;inset:0;background:#020711dd;z-index:10;overflow:auto;padding:18px;align-items:center;justify-content:center">
+ <div class="card" style="width:min(100%,520px);margin:auto">
+  <div class="sectionhead"><div><div class="eyebrow">Firebase Realtime Database</div><h2>Jugar online</h2></div><button class="btn secondary" onclick="closeOnline()">✕</button></div>
+  <div class="notice" style="margin-bottom:14px">Ingresá tu nombre. El anfitrión crea la sala y comparte el código de seis caracteres.</div>
+  <div class="field"><label>Tu nombre / equipo</label><input id="onlineName" maxlength="24" placeholder="Ej. Pedro / Equipo Alfa"></div>
+  <div class="field"><label>Escenario (solo anfitrión)</label><select id="onlineScenario"><option value="electrico">Construcción de instalación eléctrica</option><option value="oilgas">Desarrollo de instalación Oil & Gas</option><option value="general">Proyecto de infraestructura</option></select></div>
+  <div class="field"><label>Código de sala (para unirse)</label><input id="joinCode" maxlength="6" placeholder="Ej. K7P4Q2" style="text-transform:uppercase"></div>
+  <div class="actions"><button class="btn" onclick="createOnlineRoom()">CREAR SALA</button><button class="btn secondary" onclick="joinOnlineRoom()">UNIRME A UNA SALA</button></div>
+  <p id="onlineError" style="color:var(--red);font-size:13px"></p>
+ </div>
 </div>
+<div class="footer">PROJECT WARS 1.2 · Simulador educativo. Escenarios ficticios inspirados en desafíos habituales de gestión de proyectos. No sustituye procedimientos técnicos, contractuales ni de seguridad.</div>
+</div><div class="toast" id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-let G=null, selected=-1;
-const phaseNames=['Definición y estrategia','Ingeniería y planificación','Procurement','Preparación de obra','Construcción I','Construcción II','Integración y sistemas','Precomisionado','Commissioning','Pruebas y punch list','Handover','Cierre del proyecto'];
-const decisions=[
-{tag:'CONTRATACIÓN',title:'Estrategia de contratación eléctrica',text:'Debés definir cómo contratar el paquete eléctrico. El equipo de proyecto advierte que el mercado está exigido y que la disponibilidad real de recursos no está completamente confirmada.',opts:[
-{t:'Contratista A: menor precio',d:'Oferta 8% menor. Capacidad limitada y dependencia de subcontratistas.',e:{cost:-.55,progress:1,quality:-3,team:-2,risk:12,trust:-1},delay:{at:3,progress:-3,cost:.45,quality:-2,reason:'El contratista económico no logra sostener la productividad comprometida.'}},
-{t:'Contratista B: mayor capacidad y experiencia',d:'Precio 6% superior. Recursos propios, supervisión y experiencia comprobable.',e:{cost:.65,progress:2,quality:3,team:2,risk:-8,trust:3},delay:{at:4,progress:2,cost:-.1,quality:1,reason:'La curva de aprendizaje y la disponibilidad de recursos mejoran el rendimiento.'}},
-{t:'Modelo mixto con hitos de desempeño',d:'Precio intermedio, pagos por hitos, KPI y retenciones por desempeño.',e:{cost:.2,progress:1,quality:2,team:1,risk:-3,trust:2},delay:{at:3,progress:1,cost:-.2,quality:1,reason:'Los incentivos por hitos alinean al contratista con los objetivos del proyecto.'}}
+const scenarios={
+electrico:{name:"Construcción de instalación eléctrica",domain:"PROYECTOS ELÉCTRICOS",cases:[
+{topic:"CRONOGRAMA · RUTA CRÍTICA",title:"El tablero que no llega",text:"Faltan 45 días para la puesta en marcha de una nueva instalación. El proveedor informa que el tablero de media tensión tendrá 30 días de demora. El equipo está en la ruta crítica. Operaciones exige mantener la fecha comprometida.",choices:[
+["A","Exigir al proveedor un plan de recuperación con turnos adicionales y seguimiento diario.","Presiona al proveedor y puede recuperar plazo, pero requiere validar capacidad, costos y calidad.",{schedule:8,cost:-7,quality:-2,safety:-2,stakeholders:4}, "La recuperación es posible si se formaliza un plan verificable, se comprueba la capacidad de fábrica y se controlan inspecciones. El costo sube, pero se protege la fecha."],
+["B","Comprar a un proveedor alternativo con disponibilidad inmediata.","Puede reducir la demora, aunque introduce riesgos de homologación, compatibilidad y garantías.",{schedule:5,cost:-9,quality:-8,safety:-3,stakeholders:-2},"La alternativa no fue homologada ni revisada por ingeniería. El ahorro de plazo genera retrabajo y riesgo de integración."],
+["C","Reprogramar actividades no dependientes y adelantar pruebas, canalizaciones y preparación de sitio.","Busca absorber holguras sin comprometer controles técnicos.",{schedule:7,cost:2,quality:4,safety:3,stakeholders:5},"Se aprovechan frentes disponibles y se reduce la espera improductiva. La coordinación de interfaces resulta clave."],
+["D","Solicitar formalmente una extensión de plazo al cliente.","Protege la trazabilidad contractual, pero puede afectar hitos y reputación.",{schedule:-8,cost:3,quality:3,safety:2,stakeholders:-5},"La notificación temprana protege derechos contractuales, pero la falta de alternativas de mitigación deteriora la confianza."]
 ]},
-{tag:'INGENIERÍA',title:'Ingeniería con interfaces abiertas',text:'La revisión interdisciplinaria detecta información pendiente en bandejas, cargas, layout y tie-ins. Operaciones solicita congelar interfaces antes de liberar construcción.',opts:[
-{t:'Liberar paquetes parciales con hold points',d:'Permite avanzar, pero exige control estricto de interfaces y puntos de espera.',e:{cost:.25,progress:3,quality:1,risk:-2,trust:1},delay:{at:2,progress:-1,cost:.25,quality:-1,reason:'Una interfaz no resuelta obliga a retrabajar parte del tendido.'}},
-{t:'Detener liberación hasta cerrar interfaces',d:'Protege la constructibilidad y reduce cambios en campo, con impacto inicial en plazo.',e:{cost:.1,progress:-2,quality:4,risk:-8,trust:2},delay:{at:4,progress:3,cost:-.2,quality:2,reason:'La ingeniería madura reduce consultas y retrabajos durante construcción.'}},
-{t:'Construir con consultas abiertas y resolver en campo',d:'Maximiza avance temprano, pero transfiere incertidumbre a construcción.',e:{cost:-.1,progress:4,quality:-4,risk:10,trust:-2},delay:{at:3,progress:-3,cost:.65,quality:-3,reason:'Las interferencias detectadas en campo generan retrabajo y pérdida de productividad.'}}
+{topic:"GESTIÓN DE CAMBIOS · ALCANCE",title:"Una modificación sobre la marcha",text:"Durante el montaje, Operaciones solicita incorporar dos alimentadores adicionales que no estaban en el alcance original. La modificación parece sencilla, pero afecta ingeniería, materiales, pruebas y fecha de energización.",choices:[
+["A","Instruir al contratista que avance y regularizar el cambio después.","Responde rápido, pero deja exposición de costo, alcance y responsabilidad.",{schedule:2,cost:-8,quality:-4,safety:-5,stakeholders:2},"El trabajo comienza sin evaluación formal. Aparecen impactos no previstos en materiales y pruebas; se pierde trazabilidad."],
+["B","Abrir una solicitud de cambio y evaluar impactos antes de autorizar.","Formaliza alcance, costo, plazo, riesgos y aprobaciones.",{schedule:-2,cost:5,quality:8,safety:8,stakeholders:7},"La evaluación identifica interferencias y permite acordar una línea base revisada. La decisión tarda, pero reduce sorpresas."],
+["C","Rechazar el pedido porque no forma parte del contrato.","Protege la línea base y evita desvíos inmediatos.",{schedule:5,cost:6,quality:0,safety:0,stakeholders:-8},"Se preserva el alcance, pero la necesidad operativa queda sin resolver y escala el conflicto con el cliente."],
+["D","Incorporarlo como instrucción verbal y compensarlo con ahorros en otras partidas.","Intenta equilibrar el presupuesto sin un análisis completo.",{schedule:3,cost:-3,quality:-5,safety:-2,stakeholders:-4},"Los ahorros no están demostrados y el cambio genera una discusión sobre quién asume los costos."]
 ]},
-{tag:'PROCUREMENT',title:'Compra de equipos eléctricos críticos',text:'Los tableros y variadores tienen componentes importados. La cotización tiene validez limitada y el proveedor no garantiza una fecha firme sin anticipo.',opts:[
-{t:'Emitir orden de compra y asegurar materiales',d:'Compromete caja y exposición cambiaria, pero protege la fecha de entrega.',e:{cost:.7,progress:1,risk:-7,trust:2},delay:{at:3,progress:3,cost:-.15,quality:1,reason:'La compra anticipada evita una demora de fabricación.'}},
-{t:'Esperar confirmación de disponibilidad',d:'Conserva liquidez y evita comprometerse con una fecha incierta.',e:{cost:-.15,progress:-1,risk:4,trust:0},delay:{at:3,progress:-4,cost:.8,quality:-1,reason:'La disponibilidad de componentes se reduce y el equipo se entrega tarde.'}},
-{t:'Evaluar alternativa técnica local',d:'Requiere revisión de ingeniería, homologación y pruebas de aceptación.',e:{cost:.25,progress:-1,quality:1,risk:-1,trust:1},delay:{at:4,progress:2,cost:-.25,quality:1,reason:'La alternativa homologada reduce la exposición logística y cambiaria.'}}
-]},
-{tag:'CONTRATO',title:'Solicitud de redeterminación de precios',text:'El contratista presenta una solicitud de actualización por variación de costos y pide una definición para sostener su estructura operativa. El contrato establece un mecanismo de revisión sujeto a evidencias.',opts:[
-{t:'Evaluar técnicamente la solicitud y negociar con evidencia',d:'Revisión de cláusulas, índices, respaldos y análisis de impacto.',e:{cost:.25,progress:1,risk:-3,trust:3,team:1},delay:{at:2,progress:1,cost:-.1,trust:1,reason:'La negociación documentada evita una disputa prolongada.'}},
-{t:'Rechazar la solicitud y exigir cumplimiento',d:'Protege el presupuesto contractual a corto plazo, con riesgo de deterioro comercial.',e:{cost:-.2,progress:0,risk:7,trust:-3,team:-2},delay:{at:2,progress:-2,cost:.45,quality:-1,reason:'El conflicto comercial reduce la disponibilidad y productividad del contratista.'}},
-{t:'Aprobar el ajuste solicitado para evitar fricción',d:'Reduce tensión inmediata, pero puede aceptar costos no suficientemente justificados.',e:{cost:1.0,progress:2,risk:2,trust:1,team:1},delay:{at:3,progress:0,cost:.2,reason:'La falta de trazabilidad debilita el control de cambios y el forecast.'}}
-]},
-{tag:'CONSTRUCCIÓN',title:'Productividad por debajo del plan',text:'El avance de campo está por debajo de la curva. Hay frentes abiertos, pero las cuadrillas reportan restricciones de materiales, permisos y liberaciones.',opts:[
-{t:'Replanificar frentes y remover restricciones',d:'Priorizar trabajo ejecutable, permisos, materiales y secuencia constructiva.',e:{cost:.2,progress:2,quality:2,safety:2,team:2,risk:-5},delay:{at:2,progress:2,cost:-.1,quality:1,reason:'La planificación por restricciones mejora el flujo de trabajo.'}},
-{t:'Aumentar turnos y sumar cuadrillas',d:'Busca recuperar plazo rápidamente; aumenta carga de supervisión y fatiga.',e:{cost:.85,progress:4,quality:-1,safety:-3,team:-3,risk:4},delay:{at:2,progress:-1,cost:.3,quality:-2,safety:-3,reason:'La sobrecarga genera errores, fatiga y retrabajo.'}},
-{t:'Aceptar el desvío y proteger el costo',d:'Evita gasto adicional inmediato, pero consume holgura del cronograma.',e:{cost:-.1,progress:-3,quality:0,safety:1,team:0,risk:5},delay:{at:2,progress:-2,cost:.35,trust:-2,reason:'La demora empieza a afectar hitos de integración y puesta en marcha.'}}
-]},
-{tag:'SEGURIDAD',title:'Presión por recuperar el cronograma',text:'Un frente crítico acumula atraso. El supervisor propone solapar tareas con permisos y segregación todavía incompletos. La ventana de trabajo es limitada.',opts:[
-{t:'No iniciar hasta cerrar controles críticos',d:'Se detiene el frente y se verifican permisos, aislamiento y coordinación.',e:{cost:.15,progress:-1,safety:5,quality:2,trust:2,risk:-8},delay:{at:1,progress:1,cost:-.1,safety:1,reason:'La disciplina operativa evita una interrupción grave y permite retomar con seguridad.'}},
-{t:'Autorizar con controles reforzados y supervisión dedicada',d:'Solo con análisis de riesgo, permisos aprobados y autoridad de parada.',e:{cost:.25,progress:1,safety:2,quality:1,risk:-3,trust:1},delay:{at:1,progress:0,safety:1,reason:'La supervisión reforzada mantiene el control del frente.'}},
-{t:'Solapar tareas para no perder la ventana',d:'Acelera el avance inmediato, pero deja exposición inaceptable.',e:{cost:-.1,progress:3,safety:-12,quality:-2,risk:10,trust:-4},delay:{at:1,progress:-2,cost:.6,safety:-8,reason:'La presión operativa deriva en una desviación de seguridad que detiene el frente.'}}
-]},
-{tag:'ARGENTINA MODE',title:'Variación del tipo de cambio',text:'El contexto de la campaña introduce una variación cambiaria que afecta el forecast de equipos importados y repuestos. Debés decidir cómo proteger el costo y la fecha.',opts:[
-{t:'Asegurar exposición crítica y revisar forecast',d:'Prioriza equipos de ruta crítica, analiza cobertura contractual y actualiza contingencia.',e:{cost:.45,progress:1,risk:-5,trust:2},delay:{at:2,progress:1,cost:-.1,reason:'La exposición se concentra en los componentes realmente críticos.'}},
-{t:'Renegociar hitos y condiciones con proveedores',d:'Busca compartir impacto y alinear entregas con flujo de fondos.',e:{cost:.1,progress:0,risk:-2,trust:1},delay:{at:2,progress:1,cost:.1,reason:'La renegociación evita compras urgentes, aunque requiere seguimiento.'}},
-{t:'Congelar compras hasta estabilizar condiciones',d:'Conserva liquidez inmediata, pero aumenta riesgo de disponibilidad.',e:{cost:-.3,progress:-1,risk:6,trust:-1},delay:{at:2,progress:-3,cost:.6,reason:'La demora de compra consume holgura y encarece la logística.'}}
-]},
-{tag:'CALIDAD',title:'No conformidades en montaje',text:'Calidad identifica soportes fuera de tolerancia y documentación de inspección incompleta. El contratista propone cerrar los registros al final para no afectar el avance.',opts:[
-{t:'Contener, corregir y cerrar por sistema',d:'Segregar trabajos, analizar causa raíz y verificar antes de liberar.',e:{cost:.25,progress:-1,quality:5,risk:-6,trust:2},delay:{at:2,progress:2,cost:-.2,quality:2,reason:'La corrección temprana evita propagación de defectos.'}},
-{t:'Aceptar desvíos menores con concesión formal',d:'Solo para casos técnicamente justificables y aprobados por autoridad competente.',e:{cost:0,progress:1,quality:-1,risk:1,trust:0},delay:{at:2,progress:0,quality:-1,reason:'Las concesiones requieren trazabilidad y límites claros.'}},
-{t:'Diferir registros y corregir al cierre',d:'Mantiene avance aparente, pero acumula punch list y pérdida de trazabilidad.',e:{cost:-.1,progress:2,quality:-6,risk:7,trust:-3},delay:{at:2,progress:-2,cost:.5,quality:-4,reason:'Los defectos acumulados complican las pruebas y el handover.'}}
-]},
-{tag:'STAKEHOLDERS',title:'Operaciones solicita adelantar la entrega',text:'El cliente quiere disponer de una parte de la instalación antes de la fecha acordada. La solicitud requiere revisar alcance, interfaces, permisos y criterios de aceptación.',opts:[
-{t:'Evaluar entrega por sistemas y límites de batería',d:'Define criterios de completitud, riesgos, responsabilidades y aceptación parcial.',e:{cost:.2,progress:2,trust:4,quality:2,risk:-3},delay:{at:2,progress:1,trust:1,reason:'La entrega por sistemas mejora la coordinación con operaciones.'}},
-{t:'Rechazar el cambio y sostener baseline',d:'Protege el plan aprobado, pero no atiende la necesidad operativa.',e:{cost:0,progress:0,trust:-3,risk:1},delay:{at:2,progress:0,trust:-1,reason:'La falta de flexibilidad genera escalaciones del cliente.'}},
-{t:'Aceptar el adelanto sin rebaselinar',d:'Compromete al equipo a una fecha no analizada y oculta el impacto real.',e:{cost:.45,progress:2,quality:-2,safety:-1,team:-2,trust:1,risk:6},delay:{at:2,progress:-3,cost:.7,quality:-2,reason:'La aceleración sin análisis genera interferencias y retrabajo.'}}
-]},
-{tag:'COMMISSIONING',title:'Preparación para puesta en marcha',text:'Se aproxima la energización. Persisten pendientes de documentación, pruebas de protecciones, calibración y coordinación con operaciones.',opts:[
-{t:'Readiness review formal por sistema',d:'Verifica punch list, procedimientos, pruebas, permisos y responsables antes de energizar.',e:{cost:.2,progress:0,quality:4,safety:5,trust:3,risk:-8},delay:{at:1,progress:1,quality:2,safety:2,reason:'La revisión de readiness evita fallas durante la energización.'}},
-{t:'Energizar por etapas con restricciones documentadas',d:'Permite avanzar si cada etapa tiene límites, autorizaciones y controles aprobados.',e:{cost:.1,progress:2,quality:1,safety:2,trust:1,risk:-2},delay:{at:1,progress:1,quality:1,reason:'La secuencia por etapas permite cerrar pendientes sin perder control.'}},
-{t:'Energizar para cumplir la fecha contractual',d:'Reduce demora aparente, pero deja verificaciones incompletas.',e:{cost:-.1,progress:3,quality:-5,safety:-9,trust:-3,risk:9},delay:{at:1,progress:-2,cost:.7,quality:-4,safety:-7,reason:'Una prueba fallida obliga a desenergizar, investigar y repetir verificaciones.'}}
-]},
-{tag:'HANDOVER',title:'Cierre de punch list y documentación',text:'La instalación está cerca de la entrega. Hay pendientes menores, dossiers incompletos y observaciones de operaciones. Debés definir el criterio de cierre.',opts:[
-{t:'Cerrar por prioridad y entregar dossier completo',d:'Asigna responsables, fechas y criterios verificables de aceptación.',e:{cost:.2,progress:1,quality:4,trust:4,risk:-5},delay:{at:1,progress:1,trust:1,reason:'El cierre ordenado facilita la aceptación y reduce pendientes posteriores.'}},
-{t:'Entregar con lista de pendientes acordada',d:'Aceptable si los pendientes no afectan seguridad, integridad ni operación.',e:{cost:-.1,progress:2,quality:0,trust:1,risk:1},delay:{at:1,progress:0,trust:0,reason:'El seguimiento de pendientes requiere responsables y fechas claras.'}},
-{t:'Declarar terminado y transferir pendientes',d:'Acelera el cierre administrativo, pero transfiere deuda de calidad a operaciones.',e:{cost:-.2,progress:3,quality:-7,trust:-5,risk:7},delay:{at:1,progress:-1,cost:.4,quality:-3,reason:'Los pendientes reabiertos deterioran la aceptación del cliente.'}}
+{topic:"SEGURIDAD · PRESIÓN OPERATIVA",title:"La ventana de energización",text:"Hay una ventana de corte de energía de seis horas. El contratista propone trabajar en paralelo con una cuadrilla que todavía no completó la charla específica ni la verificación de permisos. Si no se aprovecha la ventana, la próxima será dentro de tres semanas.",choices:[
+["A","Autorizar el inicio y completar la documentación durante el trabajo.","Prioriza el hito, pero expone al equipo a riesgos inaceptables.",{schedule:5,cost:2,quality:-4,safety:-20,stakeholders:-8},"Se detecta una condición insegura y se detiene la tarea. La presión por plazo no justifica iniciar sin controles habilitantes."],
+["B","Detener el inicio hasta completar permisos, charla y verificación de condiciones.","Prioriza la seguridad y habilitación del trabajo.",{schedule:-5,cost:-2,quality:5,safety:18,stakeholders:5},"La ventana se pierde parcialmente, pero el trabajo se ejecuta con controles y responsabilidades claras."],
+["C","Reducir el alcance de la ventana a tareas preparatorias seguras y reprogramar la energización.","Aprovecha el tiempo sin ejecutar tareas no habilitadas.",{schedule:-2,cost:1,quality:6,safety:16,stakeholders:7},"Se avanza con verificaciones y preparativos. La energización queda pendiente, pero el equipo mantiene control del riesgo."],
+["D","Pedir al cliente que asuma por escrito el riesgo y continuar.","Traslada presión, pero no elimina las obligaciones de seguridad.",{schedule:3,cost:0,quality:-3,safety:-18,stakeholders:-10},"La aceptación escrita no reemplaza los controles ni las responsabilidades del ejecutor. Se genera una desviación grave."]
 ]}
-];
-const clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,n));
-const fmt=n=>Number(n).toFixed(1);
-function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
-function showRules(){show('rules')}
-function startCampaign(){
- const budget=Math.max(5,Math.min(100,Number($('budgetInput').value)||25));
- const context=$('context').value,duration=Number($('duration').value),arg=$('argMode').value==='on';
- const ctx={stable:{label:'ESTABLE',cost:0.85,delay:.75},volatile:{label:'VOLÁTIL',cost:1.1,delay:1.05},critical:{label:'CRÍTICO',cost:1.35,delay:1.35},opportunity:{label:'OPORTUNIDAD',cost:.8,delay:.7}}[context];
- G={name:$('pmName').value.trim()||'Project Manager',budget,forecast:budget,spent:0,progress:0,planned:0,quality:82,safety:90,team:76,trust:78,risk:35,productivity:85,period:0,duration,context,ctx,arg,difficulty:$('difficulty').value,decisions:[],log:[],pending:[],eventUsed:[],risks:[
- {name:'Demora de equipos críticos',level:context==='critical'?78:52,owner:'Procurement',response:'Seguimiento de proveedor y alternativas técnicas'},
- {name:'Interferencias de ingeniería',level:48,owner:'Engineering',response:'Revisión de interfaces y liberaciones'},
- {name:'Productividad de contratistas',level:context==='volatile'?62:43,owner:'Construction',response:'Lookahead y remoción de restricciones'}
- ],schedule:{
- baselineWeeks:52,periodWeeks:52/duration,elapsedWeeks:0,activities:[
- {id:'A',name:'Bases de diseño y relevamientos',duration:6,remaining:6,preds:[],weight:8},
- {id:'B',name:'Ingeniería de detalle eléctrica',duration:10,remaining:10,preds:['A'],weight:16},
- {id:'C',name:'Procurement de equipos críticos',duration:18,remaining:18,preds:['A'],weight:22},
- {id:'D',name:'Obras civiles y fundaciones',duration:8,remaining:8,preds:['A'],weight:12},
- {id:'E',name:'Montaje eléctrico e integración',duration:10,remaining:10,preds:['B','C','D'],weight:20},
- {id:'F',name:'Terminaciones y mechanical completion',duration:6,remaining:6,preds:['E'],weight:8},
- {id:'G',name:'Precomisionado y pruebas',duration:5,remaining:5,preds:['F'],weight:6},
- {id:'H',name:'Commissioning y energización',duration:4,remaining:4,preds:['G'],weight:5},
- {id:'I',name:'Handover y cierre',duration:3,remaining:3,preds:['H'],weight:3}
- ],history:[]},ended:false};
- localStorage.setItem('pw30',JSON.stringify(G));selected=-1;show('game');render();
-}
-function resumeGame(){const raw=localStorage.getItem('pw30');if(!raw){alert('Todavía no hay una campaña guardada.');return}try{G=JSON.parse(raw);if(G.ended){alert('La última campaña ya fue completada. Podés iniciar una nueva.');return}if(!G.schedule){alert('Esta partida fue creada en una versión anterior. Iniciá una campaña nueva para usar el cronograma dinámico.');return}show('game');render()}catch(e){alert('No se pudo recuperar la partida guardada.')} }
+]},
+oilgas:{name:"Desarrollo de instalación Oil & Gas",domain:"OIL & GAS",cases:[
+{topic:"INTERFACES · INGENIERÍA",title:"Ingeniería incompleta en campo",text:"La obra civil está lista para recibir equipos, pero ingeniería todavía no liberó los planos IFC de soportes y conexiones. El contratista propone avanzar usando planos preliminares para no detener la cuadrilla.",choices:[
+["A","Autorizar avance con planos preliminares y asumir ajustes posteriores.","Evita una parada inmediata, pero aumenta retrabajos e interferencias.",{schedule:4,cost:-8,quality:-9,safety:-5,stakeholders:-3},"Los cambios de ingeniería llegan tarde y obligan a modificar soportes ya ejecutados. El avance aparente se convierte en retrabajo."],
+["B","Priorizar una revisión interdisciplinaria y liberar paquetes constructivos completos.","Coordina interfaces y evita construir con información no aprobada.",{schedule:-3,cost:3,quality:9,safety:8,stakeholders:7},"Se detectan interferencias antes de construir. La liberación por paquetes permite recuperar parte del tiempo con control."],
+["C","Reasignar cuadrillas a frentes liberados y actualizar la secuencia de obra.","Reduce tiempos improductivos sin forzar una liberación incompleta.",{schedule:6,cost:1,quality:5,safety:5,stakeholders:5},"La secuencia se adapta a la ingeniería disponible. El equipo evita retrabajos y mantiene productividad."],
+["D","Reclamar formalmente a ingeniería sin modificar el plan de obra.","Deja registro, pero no resuelve la restricción inmediata.",{schedule:-6,cost:-3,quality:1,safety:0,stakeholders:-3},"El reclamo queda documentado, pero no se gestiona activamente la restricción ni se recupera productividad."]
+]},
+{topic:"PROCUREMENT · SUMINISTROS",title:"El equipo crítico sin repuesto",text:"Un equipo rotativo crítico presenta una desviación durante las pruebas FAT. El proveedor propone corregirlo en fábrica en cuatro semanas. La operación futura depende de este equipo y no hay repuesto disponible en sitio.",choices:[
+["A","Aceptar la reparación y exigir un plan de calidad y pruebas de repetición.","Controla la reparación con evidencia y puntos de inspección.",{schedule:-3,cost:3,quality:9,safety:7,stakeholders:6},"El proveedor presenta causa raíz, plan de reparación y repetición de pruebas. Se conserva trazabilidad de calidad."],
+["B","Aceptar el equipo con una desviación menor y corregir en campo.","Puede acelerar entrega, pero transfiere incertidumbre a la puesta en marcha.",{schedule:5,cost:2,quality:-12,safety:-8,stakeholders:-5},"La desviación afecta desempeño y genera una no conformidad en comisionado. La entrega rápida no compensa el riesgo."],
+["C","Buscar un equipo alternativo de otro fabricante.","Abre una opción, pero requiere revisar compatibilidad, ingeniería y garantías.",{schedule:1,cost:-10,quality:-5,safety:-3,stakeholders:-2},"La alternativa requiere modificaciones de interfaces y documentación. La homologación demora más de lo previsto."],
+["D","Escalar a dirección y negociar recursos adicionales para acelerar reparación y logística.","Ataca el cuello de botella con gestión ejecutiva y contractual.",{schedule:7,cost:-6,quality:7,safety:5,stakeholders:8},"La escalación destraba recursos y seguimiento ejecutivo. El costo adicional queda justificado por la criticidad."]
+]},
+{topic:"OPERACIONES · PUESTA EN MARCHA",title:"La planta no está lista para recibir",text:"La fecha de arranque se acerca, pero Operaciones no completó la capacitación ni los procedimientos de respuesta ante fallas. Construcción sostiene que el sistema está mecánicamente terminado.",choices:[
+["A","Transferir el sistema y dejar la capacitación para después del arranque.","Cumple el hito físico, pero no asegura preparación operacional.",{schedule:5,cost:2,quality:-5,safety:-14,stakeholders:-7},"La transferencia sin preparación genera observaciones y riesgo durante el arranque."],
+["B","Implementar un plan de readiness con punch list, capacitación y pruebas integradas.","Asegura criterios de aceptación y preparación operacional.",{schedule:-3,cost:1,quality:9,safety:12,stakeholders:9},"El equipo alinea criterios de entrega y cierra pendientes críticos antes de arrancar."],
+["C","Hacer un arranque limitado con supervisión reforzada y restricciones operativas.","Puede validar sistemas, pero exige criterios claros de autorización.",{schedule:4,cost:-2,quality:3,safety:2,stakeholders:2},"El arranque limitado aporta información, aunque requiere controles y límites operativos formales."],
+["D","Mantener el hito contractual y documentar que Operaciones es responsable del retraso.","Protege posición contractual, pero no resuelve el objetivo conjunto.",{schedule:-5,cost:0,quality:0,safety:0,stakeholders:-8},"La discusión de responsabilidades desplaza el foco de la preparación real de la instalación."]
+]}
+]},
+general:{name:"Proyecto de infraestructura",domain:"GESTIÓN TRANSVERSAL",cases:[
+{topic:"COSTOS · PRONÓSTICO",title:"El presupuesto se está agotando",text:"A mitad del proyecto, el costo comprometido supera en 12% el presupuesto previsto. El equipo atribuye el desvío a productividad menor y cambios de alcance. La dirección pide un plan de contención para el viernes.",choices:[
+["A","Congelar todas las compras no esenciales sin revisar impacto en cronograma.","Reduce egresos inmediatos, pero puede generar cuellos de botella.",{schedule:-7,cost:5,quality:-2,safety:0,stakeholders:-3},"El congelamiento indiscriminado detiene suministros necesarios y crea costos indirectos."],
+["B","Actualizar el forecast a término, separar causas y proponer medidas con responsables.","Permite decidir con datos y distinguir desvíos controlables de cambios aprobados.",{schedule:3,cost:9,quality:5,safety:3,stakeholders:9},"La dirección recibe un pronóstico defendible y un plan de acciones priorizadas."],
+["C","Solicitar una ampliación presupuestaria para cubrir el desvío.","Puede ser necesario, pero sin diagnóstico pierde credibilidad.",{schedule:1,cost:-5,quality:1,safety:1,stakeholders:-4},"La solicitud no explica las causas ni demuestra que el presupuesto adicional resolverá el problema."],
+["D","Reducir inspecciones y controles para recuperar productividad.","Ahorra a corto plazo con consecuencias potencialmente graves.",{schedule:4,cost:6,quality:-15,safety:-12,stakeholders:-7},"La reducción de controles deriva en defectos y exposición a riesgos. El ahorro es ficticio."]
+]},
+{topic:"RIESGOS · CONTINGENCIAS",title:"Un riesgo que se volvió problema",text:"Una restricción ambiental no prevista impide trabajar en un frente durante diez días. El riesgo estaba identificado, pero no tenía responsable ni respuesta definida. El cliente pregunta por qué no se anticipó.",choices:[
+["A","Activar una respuesta alternativa, reasignar recursos y actualizar el registro de riesgos.","Gestiona el impacto actual y corrige la debilidad del proceso.",{schedule:7,cost:-3,quality:3,safety:5,stakeholders:8},"Se implementa una secuencia alternativa y se asignan responsables. El equipo convierte el aprendizaje en acción."],
+["B","Esperar a que el cliente defina cómo proceder.","Evita decidir sin información, pero deja el proyecto inmóvil.",{schedule:-9,cost:-5,quality:0,safety:1,stakeholders:-6},"La espera prolonga el impacto y debilita la gestión proactiva."],
+["C","Trasladar todos los recursos a otro frente sin revisar restricciones.","Aumenta actividad, pero puede crear nuevos conflictos de recursos.",{schedule:2,cost:-7,quality:-3,safety:-3,stakeholders:-2},"La reasignación sin análisis genera sobrecarga y nuevas interferencias."],
+["D","Documentar el evento como fuerza mayor y cerrar el riesgo.","Puede proteger derechos, pero no sustituye la mitigación.",{schedule:-5,cost:1,quality:0,safety:0,stakeholders:-4},"La clasificación contractual no resuelve el impacto operativo ni asigna acciones."]
+]},
+{topic:"LIDERAZGO · EQUIPO",title:"El conflicto entre dos líderes",text:"El responsable de ingeniería y el jefe de construcción discuten por prioridades y se acusan mutuamente de generar retrasos. Sus equipos dejaron de coordinar interfaces y hay decisiones pendientes.",choices:[
+["A","Escalar el conflicto a sus gerentes y esperar una instrucción.","Formaliza el problema, pero puede demorar una solución operativa.",{schedule:-5,cost:-2,quality:0,safety:0,stakeholders:-4},"El conflicto escala sin un espacio de resolución y las interfaces siguen bloqueadas."],
+["B","Convocar una reunión de resolución con hechos, prioridades comunes, acuerdos y responsables.","Aborda causas y restablece coordinación.",{schedule:6,cost:3,quality:7,safety:4,stakeholders:10},"Los líderes acuerdan prioridades, responsables y tiempos de respuesta. Se recupera colaboración."],
+["C","Cambiar inmediatamente a uno de los responsables.","Puede cortar el conflicto, pero no necesariamente corrige sus causas.",{schedule:-2,cost:-7,quality:-2,safety:0,stakeholders:-6},"El reemplazo genera transición y no resuelve fallas de coordinación estructural."],
+["D","Pedir a ambos que resuelvan sus diferencias sin intervenir.","Da autonomía, pero ignora el impacto sobre el proyecto.",{schedule:-7,cost:-3,quality:-4,safety:-1,stakeholders:-7},"La falta de intervención permite que el conflicto siga afectando las decisiones."]
+]}
+]}
+};
 
-function scheduleAnalysis(){
- const tasks=G.schedule.activities, byId=Object.fromEntries(tasks.map(t=>[t.id,t]));
- const es={},ef={},ls={},lf={};
- tasks.forEach(t=>{es[t.id]=t.preds.length?Math.max(...t.preds.map(p=>ef[p])):0;ef[t.id]=es[t.id]+t.remaining;});
- const projectFinish=Math.max(...tasks.map(t=>ef[t.id]));
- [...tasks].reverse().forEach(t=>{
-   const succ=tasks.filter(x=>x.preds.includes(t.id));
-   lf[t.id]=succ.length?Math.min(...succ.map(x=>ls[x.id])):projectFinish;
-   ls[t.id]=lf[t.id]-t.remaining;
- });
- const rows=tasks.map(t=>({...t,es:es[t.id],ef:ef[t.id],ls:ls[t.id],lf:lf[t.id],float:Math.max(0,ls[t.id]-es[t.id]),critical:Math.abs(ls[t.id]-es[t.id])<.001}));
- return {rows,remainingWeeks:projectFinish,forecastWeeks:G.schedule.elapsedWeeks+projectFinish,forecastPeriods:(G.schedule.elapsedWeeks+projectFinish)/G.schedule.periodWeeks};
-}
-function advanceSchedule(decisionIndex){
- const s=G.schedule, tasks=s.activities, before=scheduleAnalysis();
- // Simula el trabajo ejecutable durante las semanas del período.
- const step=.25, total=Math.max(.25,Number(s.periodWeeks)||4.33);
- const rate=Math.max(.45,Math.min(1.25,G.productivity/85));
- let focus='general';
- if(G.period===1)focus='engineering';
- if(G.period===2)focus='procurement';
- if(G.period===4||G.period===5)focus='construction';
- if(G.period===7||G.period===8)focus='commissioning';
- const choice=G.decisions[G.decisions.length-1]?.choiceIndex ?? 0;
- let focusFactor=1;
- if(focus==='engineering'&&decisionIndex===1)focusFactor=[1.08,.92,.78][choice] ?? 1;
- if(focus==='procurement'&&decisionIndex===2)focusFactor=[1.08,.78,.98][choice] ?? 1;
- if(focus==='construction'&&decisionIndex===4)focusFactor=[1.08,1.12,.72][choice] ?? 1;
- const byTask=id=>tasks.find(t=>t.id===id);
- let time=0, iterations=0;
- const maxIterations=Math.ceil(total/step)+2;
- while(time<total-1e-6 && iterations++<maxIterations){
-   const active=tasks.filter(t=>t.remaining>1e-6&&t.preds.every(pid=>{
-     const predecessor=byTask(pid); return predecessor && predecessor.remaining<=1e-6;
-   }));
-   // No executable work: stop safely instead of freezing the interface.
-   if(!active.length) break;
-   active.forEach(t=>{
-     let f=rate;
-     if((focus==='engineering'&&t.id==='B')||(focus==='procurement'&&t.id==='C')||(focus==='construction'&&['D','E'].includes(t.id))) f*=focusFactor;
-     if(G.team<40) f*=.85;
-     if(G.risk>70) f*=.92;
-     t.remaining=Math.max(0,t.remaining-step*f);
-   });
-   time+=step;
- }
- const after=scheduleAnalysis();
- const complete=tasks.reduce((sum,t)=>sum+t.weight*(1-t.remaining/Math.max(.001,t.duration)),0);
- G.progress=clamp(complete,0,100);
- G.planned=clamp((s.elapsedWeeks+total)/s.baselineWeeks*100,0,100);
- s.elapsedWeeks+=total;
- const critical=after.rows.filter(t=>t.critical&&t.remaining>1e-6).map(t=>t.id);
- s.history.push({period:G.period+1,forecastPeriods:after.forecastPeriods,critical});
- return {before,after};
-}
-
-function phase(){return phaseNames[Math.min(G.period,phaseNames.length-1)]}
-function decisionForPeriod(){let idx=Math.min(G.period,decisions.length-1);return decisions[idx]}
-function render(){
- $('periodLabel').textContent=`PERÍODO ${String(G.period+1).padStart(2,'0')} / ${G.duration}`;
- $('phaseTitle').textContent=phase();$('contextPill').textContent=G.arg?`ARGENTINA MODE · ${G.ctx.label}`:'GLOBAL MODE';
- $('timeline').innerHTML=Array.from({length:G.duration},(_,i)=>`<i class="${i<G.period?'done':i===G.period?'current':''}"></i>`).join('');
- const metrics=[['Forecast',`$${fmt(G.forecast)}M`,'USD millones'],['Avance',`${fmt(G.progress)}%`,`Plan ${fmt(G.planned)}%`],['Calidad',`${Math.round(G.quality)}/100`,'Integridad de entrega'],['Seguridad',`${Math.round(G.safety)}/100`,'Control operacional'],['Confianza',`${Math.round(G.trust)}/100`,'Cliente / stakeholders']];
- $('stats').innerHTML=metrics.map(m=>`<div class="stat"><small>${m[0]}</small><b>${m[1]}</b><em>${m[2]}</em></div>`).join('');
- const d=decisionForPeriod();$('decisionTag').textContent=d.tag;$('decisionTitle').textContent=d.title;$('decisionText').textContent=d.text;
- $('decisionCount').textContent=`Decisión ${G.period+1} de ${G.duration}`;
- $('options').innerHTML=d.opts.map((o,i)=>`<button class="decision ${selected===i?'selected':''}" onclick="choose(${i})"><b>${String.fromCharCode(65+i)} · ${o.t}</b><span>${o.d}</span></button>`).join('');
- $('confirmBtn').disabled=selected<0;$('decisionFeedback').innerHTML='';
- $('controlRows').innerHTML=`<div class="row"><span>Presupuesto aprobado</span><b>$${fmt(G.budget)}M</b></div><div class="row"><span>Forecast final</span><b>$${fmt(G.forecast)}M</b></div><div class="row"><span>Costo incurrido</span><b>$${fmt(G.spent)}M</b></div><div class="row"><span>Avance real</span><b>${fmt(G.progress)}%</b></div><div class="row"><span>Avance planificado</span><b>${fmt(G.planned)}%</b></div><div class="row"><span>Productividad</span><b>${Math.round(G.productivity)}/100</b></div><div class="row"><span>Exposición de riesgo</span><b>${Math.round(G.risk)}/100</b></div>`;
- const sa=scheduleAnalysis();
- $('scheduleForecast').textContent=`Fin estimado: período ${Math.ceil(sa.forecastPeriods)}`;
- $('scheduleSummary').innerHTML=`Duración restante estimada: <b>${fmt(sa.remainingWeeks)} semanas</b>. Ruta crítica: <b>${sa.rows.filter(t=>t.critical&&t.remaining>0.001).map(t=>t.id).join(' → ')||'completada'}</b>. Las actividades con holgura cero determinan la fecha final.`;
- $('scheduleActivities').innerHTML=sa.rows.map(t=>`<div class="activity"><div class="activitytop"><b>${t.id} · ${t.name}</b><span class="tag" style="${t.critical&&t.remaining>0.001?'background:#512b39;color:#ff9baa':'background:#203a4b;color:#55d8e8'}">${t.remaining<=.001?'COMPLETA':t.critical?'CRÍTICA':`HOLGURA ${fmt(t.float)}s`}</span></div><div class="meter"><i style="width:${Math.max(0,Math.min(100,(1-t.remaining/t.duration)*100))}%"></i></div><div class="activitymeta"><span>${fmt(t.duration-t.remaining)} / ${fmt(t.duration)} semanas</span><span>${t.preds.length?'Depende de '+t.preds.join(', '):'Sin predecesoras'}</span></div></div>`).join('');
- $('riskList').innerHTML=G.risks.sort((a,b)=>b.level-a.level).map(r=>`<div class="risk"><span><b>${r.name}</b><br><span class="muted">${r.owner}</span></span><b style="color:${r.level>65?'var(--red)':r.level>45?'var(--orange)':'var(--green)'}">${Math.round(r.level)}</b></div>`).join('');
- $('eventLog').innerHTML=G.log.slice(-5).reverse().map(l=>`<div class="logitem"><b>${l.title}</b><small>${l.text}</small></div>`).join('')||'<span class="muted small">Todavía no hay eventos registrados.</span>';
- $('periodReport').textContent=G.log.length?G.log[G.log.length-1].text:'Al confirmar tu decisión, se actualizará el estado del proyecto.';
-}
-function choose(i){selected=i;render()}
-function addLog(title,text){G.log.push({period:G.period+1,title,text})}
-function schedule(effect,reason){G.pending.push({at:G.period+effect.at,delta:{...effect},reason})}
-function applyDelta(e){
- // Todos los efectos son opcionales: un evento puede modificar solo algunas métricas.
- // Normalizamos valores ausentes/no numéricos para evitar que undefined propague NaN.
- const n=(value)=>Number.isFinite(Number(value))?Number(value):0;
- const cost=n(e.cost), progress=n(e.progress), quality=n(e.quality),
-       safety=n(e.safety), team=n(e.team), trust=n(e.trust), risk=n(e.risk);
- G.forecast=n(G.forecast)+cost*(G.arg?G.ctx.cost:1);
- G.spent=n(G.spent)+Math.max(0,cost*.28);
- G.progress=n(G.progress)+progress;
- G.quality=n(G.quality)+quality;
- G.safety=n(G.safety)+safety;
- G.team=n(G.team)+team;
- G.trust=n(G.trust)+trust;
- G.risk=n(G.risk)+risk;
- G.productivity=n(G.productivity)+(progress>1?1:-.5)+team*.3;
- G.quality=clamp(G.quality);G.safety=clamp(G.safety);G.team=clamp(G.team);
- G.trust=clamp(G.trust);G.risk=clamp(G.risk);G.productivity=clamp(G.productivity);
- G.progress=clamp(G.progress,0,110);G.forecast=Math.max(1,G.forecast);
-}
-function resolveDeferred(){
- const due=G.pending.filter(p=>p.at===G.period);G.pending=G.pending.filter(p=>p.at!==G.period);
- due.forEach(p=>{applyDelta(p.delta);addLog('Efecto diferido',p.reason)});
-}
-function maybeEvent(){
- if(!G || !G.arg)return;
- if(!Array.isArray(G.eventUsed))G.eventUsed=[];
-
- const probabilities={stable:.12,volatile:.28,critical:.42,opportunity:.20};
- const probability=probabilities[G.context] ?? .12;
- const seed=Number(G.seed ?? 1);
- const period=Number(G.period ?? 0);
- let roll=Math.abs((Math.sin((seed+period*7919)*.000013)*10000)%1);
- if(!Number.isFinite(roll))roll=.5;
- if(roll>probability)return;
-
- const events=[
-  {id:'fx',title:'Presión cambiaria sobre componentes importados',text:'El proveedor actualiza el precio de componentes importados. La exposición se concentra en equipos pendientes.',delta:{cost:.35,progress:-1,risk:3},risk:'Demora de equipos críticos'},
-  {id:'supply',title:'Proveedor informa demora de fabricación',text:'Un componente de tablero no estará disponible en la fecha prevista. La fecha de entrega requiere mitigación.',delta:{cost:.25,progress:-2,risk:7},risk:'Demora de equipos críticos'},
-  {id:'weather',title:'Ventana climática adversa en Neuquén',text:'Las condiciones de acceso reducen temporalmente la productividad de un frente de obra.',delta:{cost:.1,progress:-1,team:-1},risk:'Productividad de contratistas'},
-  {id:'opportunity',title:'Oportunidad de compra consolidada',text:'Se abre una ventana para consolidar compras y reducir costos logísticos.',delta:{cost:-.25,progress:1,risk:-2},risk:'Demora de equipos críticos'},
-  {id:'labor',title:'Disponibilidad limitada de cuadrillas',text:'Un contratista informa menor disponibilidad de personal para el próximo período.',delta:{cost:.15,progress:-2,team:-2},risk:'Productividad de contratistas'}
+// PROJECT WARS 1.2 — banco ampliado: 10 situaciones por escenario.
+function pwMakeCase(topic,title,text,actions){
+ const impacts=[
+  {schedule:7,cost:-4,quality:2,safety:1,stakeholders:5},
+  {schedule:-3,cost:5,quality:8,safety:7,stakeholders:7},
+  {schedule:4,cost:-7,quality:-5,safety:-3,stakeholders:-2},
+  {schedule:-6,cost:-2,quality:-2,safety:-1,stakeholders:-6}
  ];
-
- const used=new Set(G.eventUsed.filter(id=>typeof id==='string'));
- const pool=events.filter(event=>
-  event && typeof event.id==='string' && !used.has(event.id) &&
-  event.delta && typeof event.delta==='object'
- );
- if(pool.length===0)return;
-
- const index=Math.min(pool.length-1,Math.floor(roll*pool.length));
- const ev=pool[index];
- if(!ev || !ev.id || !ev.delta)return;
-
- G.eventUsed.push(ev.id);
- applyDelta(ev.delta);
-
- const riskItem=Array.isArray(G.risks)
-  ? G.risks.find(item=>item && item.name===ev.risk)
-  : null;
- if(riskItem)riskItem.level=clamp(Number(riskItem.level||0)+5);
-
- addLog(ev.title,ev.text);
+ const feedback=[
+  "La respuesta gana velocidad, pero requiere seguimiento para que el beneficio no genere deuda técnica o contractual.",
+  "La decisión ordena el problema y reduce exposición, aunque consume tiempo inicial de coordinación.",
+  "El ahorro inmediato traslada costos y riesgos a etapas posteriores; hay que vigilar sus efectos.",
+  "La falta de una respuesta integral deja impactos abiertos y deteriora la coordinación."
+ ];
+ const descriptions=[
+  "Respuesta rápida con control de ejecución.",
+  "Formalización, análisis de impacto y responsables.",
+  "Contención de costo o plazo con riesgos de segundo orden.",
+  "Escalamiento o postergación con impacto en coordinación."
+ ];
+ return {topic,title,text,choices:actions.map((a,i)=>[String.fromCharCode(65+i),a,descriptions[i],impacts[i],feedback[i]])};
 }
-function confirmDecision(){
- const confirmButton=$('confirmBtn');
- if(selected<0 || !G || G.ended)return;
- if(confirmButton){confirmButton.disabled=true;confirmButton.textContent='PROCESANDO…';}
- try {
-
- if(selected<0 || !G || G.ended)return;
- const confirmButton=$('confirmBtn'); if(confirmButton){confirmButton.disabled=true;confirmButton.textContent='PROCESANDO…';}
- const d=decisionForPeriod(),o=d.opts[selected];applyDelta(o.e);schedule(o.delay,o.delay.reason);
- G.decisions.push({period:G.period+1,phase:phase(),title:d.title,choice:o.t,reason:o.d,choiceIndex:selected});
- addLog('Decisión: '+o.t,`Impacto inicial aplicado. Efecto diferido programado para el período ${G.period+o.delay.at+1}.`);
- resolveDeferred();G.planned=clamp((G.period+1)/G.duration*100,0,100);
- if(G.period===2&&G.arg)maybeEvent();else if(G.period>2)maybeEvent();
- // Baseline progress curve and period cost burn; planned work accelerates through execution.
- const scheduleResult=advanceSchedule(selected);
- G.spent+=G.budget/G.duration*.62;
- G.forecast=Math.max(G.forecast,G.spent+(G.budget-G.spent)*(.94+(G.risk/100)*.25));
- // Context risk drift, risk responses and performance effects
- if(G.arg&&G.context==='critical'){G.risk=clamp(G.risk+1.5);G.forecast+=.08}
- if(G.team<40){G.productivity=clamp(G.productivity-2);G.quality=clamp(G.quality-1)}
- G.risks.forEach(r=>{r.level=clamp(r.level+(G.risk>60?1:-.5))});
- const sched=scheduleAnalysis();const report=`${o.t}. ${o.d} Cronograma actualizado: ${fmt(sched.remainingWeeks)} semanas restantes; fecha estimada de término en el período ${Math.ceil(sched.forecastPeriods)}. Forecast: USD ${fmt(G.forecast)}M; avance ponderado: ${fmt(G.progress)}%.`;
- addLog('Cierre del período',report);
- $('decisionFeedback').innerHTML=`<div class="alert good"><b>Decisión registrada.</b><br>${report}</div>`;
- selected=-1;G.period++;localStorage.setItem('pw30',JSON.stringify(G));
- if(G.period>=G.duration){finish();return}
- render();window.scrollTo(0,0);
-
- } catch(err) {
-   console.error('PROJECT WARS confirmDecision:',err);
-   const msg=(err && err.message) ? err.message : String(err);
-   const feedback=$('decisionFeedback');
-   if(feedback) feedback.innerHTML=`<div class="alert"><b>No se pudo completar esta decisión.</b><br>${msg}. La interfaz fue recuperada; revisá la partida antes de continuar.</div>`;
-   if(confirmButton){confirmButton.disabled=(selected<0);confirmButton.textContent='REINTENTAR CONFIRMACIÓN →';}
- } finally {
-   const btn=$('confirmBtn');
-   if(btn && btn.textContent==='PROCESANDO…'){
-     btn.disabled=(selected<0);
-     btn.textContent='CONFIRMAR DECISIÓN →';
-   }
+const pwExtraCases = {"electrico":[["PROCUREMENT · LOGÍSTICA","Transformador demorado","El transformador principal acumula tres semanas de retraso y amenaza la fecha de energización.",["Negociar fabricación prioritaria y expediting semanal con evidencia.","Revisar secuencia, liberar obras auxiliares y evaluar un plan de recuperación.","Comprar una unidad alternativa sin completar la homologación.","Esperar el nuevo compromiso del proveedor antes de replanificar."]],["INGENIERÍA · INTERFACES","Cables con sección incorrecta","En la revisión de materiales se detecta que una lista de cables no coincide con las cargas actualizadas.",["Segregar el lote y verificar técnicamente cantidades y especificaciones.","Emitir una gestión de cambio y actualizar documentos antes de liberar la compra.","Instalar lo recibido y corregir si aparecen problemas en las pruebas.","Atribuir el error al contratista y esperar su propuesta."]],["CONSTRUCCIÓN · PRODUCTIVIDAD","Baja productividad de montaje","El avance real de bandejas y tendidos está 20% por debajo del plan semanal.",["Analizar restricciones por frente y acordar una recuperación diaria.","Revisar rendimientos, recursos y secuencia con el contratista.","Agregar cuadrillas sin revisar espacio, supervisión ni materiales.","Mantener el plan base y esperar que mejore el rendimiento."]],["CALIDAD · INSPECCIÓN","No conformidad en soldaduras","La inspección detecta defectos repetitivos en soportes y estructuras secundarias.",["Contener el lote, identificar causa raíz y reinspeccionar el alcance afectado.","Acordar reparación aprobada, puntos de espera y seguimiento de tendencia.","Aceptar una muestra reducida para no afectar el avance.","Cerrar la observación administrativamente y continuar."]],["SEGURIDAD · PERMISOS","Trabajo simultáneo incompatible","Dos contratistas solicitan trabajar en altura sobre un área con izaje programado.",["Detener la interferencia y reordenar permisos y ventanas de trabajo.","Realizar análisis de interferencias y establecer zonas de exclusión coordinadas.","Autorizar ambos trabajos con supervisión adicional informal.","Pedir a cada contratista que gestione su propio riesgo."]],["COMMISSIONING · PRUEBAS","Falla en prueba de protecciones","Durante pruebas funcionales, un relé no opera según la matriz aprobada.",["Bloquear energización, investigar la causa y repetir pruebas con registros.","Revisar configuración, interfaces y criterios de aceptación con ingeniería.","Ajustar parámetros en campo para alcanzar el resultado esperado.","Postergar el cierre documental y avanzar con otras pruebas dependientes."]],["CLIENTE · CAMBIO OPERATIVO","Nueva carga de último momento","Operaciones solicita conectar una carga adicional antes de la entrega del sistema.",["Abrir evaluación de capacidad, protecciones, alcance, costo y plazo.","Estudiar alternativas y presentar el impacto para aprobación formal.","Conectarla temporalmente sin verificar la capacidad disponible.","Rechazarla sin analizar la necesidad ni las alternativas."]]],"oilgas":[["CONSTRUCCIÓN · INTERFERENCIAS","Cruce de piping no previsto","Al excavar para una nueva línea se encuentra una interferencia enterrada no reflejada en los planos.",["Detener el frente, relevar la condición y coordinar una solución aprobada.","Abrir gestión de cambio y reprogramar el frente con información verificada.","Desviar la línea en campo con criterio del supervisor.","Continuar la excavación manual sin completar la evaluación de riesgo."]],["PROCUREMENT · CONTRATOS","Válvula crítica fuera de especificación","La válvula recibida no coincide con la clase de presión indicada en la requisición.",["Segregar el material y gestionar una no conformidad con proveedor e ingeniería.","Evaluar técnicamente el reemplazo y su efecto sobre la ruta crítica.","Instalarla mientras se tramita la aceptación por desviación.","Presionar al proveedor para que modifique los certificados."]],["HSE · OPERACIONES","Gas detectado en área de trabajo","Un detector registra presencia de gas durante una actividad de construcción cercana a una instalación en servicio.",["Suspender la tarea, activar la respuesta del sitio y verificar condiciones antes de reiniciar.","Aislar el área y coordinar con Operaciones bajo el procedimiento aprobado.","Continuar con detectores portátiles y vigilancia informal.","Retirar al personal cercano sin activar el protocolo completo."]],["INGENIERÍA · PROCESOS","Balance de proceso actualizado","Una revisión de proceso cambia caudales de diseño cuando los equipos principales ya están comprados.",["Evaluar capacidad, márgenes y cambios de interfaces antes de decidir.","Convocar revisión interdisciplinaria y documentar el impacto de diseño.","Mantener los equipos comprados y asumir que operarán dentro del margen.","Cambiar especificaciones de equipos sin revisar garantías ni plazo."]],["CALIDAD · DOSSIER","Documentación de vendor incompleta","El paquete de documentación del paquete compresor llega con certificados y registros faltantes.",["Definir el dossier mínimo de entrega y cerrar pendientes con responsables y fechas.","Evaluar el impacto en la aceptación y retener los hitos documentales correspondientes.","Aceptar el equipo y completar el dossier después de la puesta en marcha.","Cerrar el punto con una promesa verbal del proveedor."]],["COMMISSIONING · SISTEMAS","Punch list categoría A","En el walkdown aparecen pendientes que afectan la operación segura de un sistema.",["Bloquear la entrega del sistema hasta resolver y verificar los pendientes críticos.","Clasificar la punch list, asignar responsables y acordar criterios de cierre.","Transferir el sistema con pendientes abiertos para sostener la fecha.","Reclasificar pendientes críticos como menores para acelerar el handover."]],["GESTIÓN CONTRACTUAL · CLAIM","Aviso tardío de impacto","El contratista presenta un reclamo por productividad seis semanas después del supuesto evento.",["Verificar notificaciones, registros contemporáneos, causalidad e impacto.","Reunir al equipo contractual y técnico para evaluar hechos y mitigación.","Rechazarlo automáticamente por tardío sin revisar contrato ni evidencia.","Aceptar el monto para evitar una discusión que afecte la relación."]]],"general":[["ALCANCE · BASELINE","Entregable ambiguo","Dos áreas interpretan de manera distinta el criterio de aceptación de un entregable clave.",["Alinear requisito, evidencia y aprobador antes de continuar.","Formalizar la aclaración y evaluar el impacto sobre línea base y contrato.","Elegir la interpretación más rápida y avanzar sin aprobación.","Dejar que el proveedor defina el criterio de aceptación."]],["COSTOS · FLUJO DE CAJA","Certificación disputada","El contratista presenta una certificación con cantidades que el equipo de campo no puede validar.",["Conciliar mediciones, respaldos y contrato antes de aprobar.","Pagar la parte no disputada y acordar la revisión del saldo con plazo.","Retener toda la certificación sin explicar criterios ni fechas.","Aprobar para evitar tensión de caja y revisar después."]],["RECURSOS · CAPACIDAD","Recurso especialista compartido","Dos frentes críticos requieren al mismo especialista durante la misma semana.",["Priorizar según ruta crítica y acordar ventanas con ambos líderes.","Revisar alternativas de capacidad, secuencia y costo de apoyo externo.","Asignarlo al gerente que más insiste para resolver el conflicto.","Dividir su tiempo por mitades sin revisar las necesidades reales."]],["RIESGOS · CLIMA","Pronóstico meteorológico adverso","Se pronostican lluvias intensas durante una actividad exterior que condiciona varios hitos.",["Activar respuesta preventiva, proteger materiales y preparar una secuencia alternativa.","Revisar umbrales de suspensión, recursos y comunicación con interesados.","Mantener el plan y decidir cuando comience la lluvia.","Acelerar trabajos expuestos sin revisar controles de seguridad."]],["STAKEHOLDERS · COMUNIDAD","Queja por acceso y ruido","La comunidad cercana reclama por tránsito pesado y trabajos fuera del horario comunicado.",["Reunir evidencia, ajustar logística y acordar un canal de comunicación.","Coordinar con cliente y contratistas un plan de mitigación verificable.","Minimizar el reclamo porque la obra tiene permisos vigentes.","Suspender toda actividad sin evaluar alcance ni compromisos."]],["CAMBIOS · PRIORIDADES","La dirección cambia la prioridad","La dirección solicita adelantar un entregable y postergar otro sin modificar formalmente los hitos.",["Evaluar dependencias y acordar una reprogramación aprobada.","Presentar escenarios de impacto y solicitar una decisión documentada.","Cambiar el cronograma interno sin comunicar a los responsables.","Exigir al equipo cumplir ambos hitos con los mismos recursos."]],["CIERRE · LECCIONES","El proyecto se acerca al cierre","Quedan pendientes contractuales, documentación y transferencia de conocimiento mientras el equipo empieza a desmovilizarse.",["Implementar un plan de cierre con responsables, aceptación y lecciones aprendidas.","Priorizar entregables de operación y cerrar pendientes por criticidad.","Desmovilizar y dejar los pendientes a soporte posterior.","Declarar el proyecto terminado al completar el avance físico."]]]};
+Object.keys(pwExtraCases).forEach(key=>{
+ scenarios[key].cases.push(...pwExtraCases[key].map(item=>pwMakeCase(...item)));
+});
+function pwPickThreeCases(list){
+ const indexes=list.map((_,i)=>i);
+ for(let i=indexes.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [indexes[i],indexes[j]]=[indexes[j],indexes[i]];
  }
+ return indexes.slice(0,3);
 }
 
-function saveAndExit(){localStorage.setItem('pw30',JSON.stringify(G));show('home');$('saveHint').textContent='Partida guardada. Podés reanudarla cuando quieras.'}
-function abandonCampaign(){if(confirm('¿Seguro que querés abandonar esta campaña? Se conservará la última partida guardada.'))show('home')}
-function finish(){
- G.ended=true;G.progress=clamp(G.progress);G.planned=100;localStorage.setItem('pw30',JSON.stringify(G));
- G.forecast=Number.isFinite(Number(G.forecast))?Number(G.forecast):G.budget;
- G.budget=Number.isFinite(Number(G.budget))&&G.budget>0?Number(G.budget):25;
- G.quality=Number.isFinite(Number(G.quality))?clamp(Number(G.quality)):0;
- G.safety=Number.isFinite(Number(G.safety))?clamp(Number(G.safety)):0;
- G.trust=Number.isFinite(Number(G.trust))?clamp(Number(G.trust)):0;
- G.team=Number.isFinite(Number(G.team))?clamp(Number(G.team)):0;
- G.risk=Number.isFinite(Number(G.risk))?clamp(Number(G.risk)):100;
- const costRatio=G.forecast/G.budget;const costScore=clamp(100-Math.max(0,costRatio-1)*170-Math.max(0,1-costRatio)*10);
- const scheduleScore=clamp(100-Math.max(0,100-G.progress)*2.2);
- const safetyScore=G.safety<25?0:G.safety;const qualityScore=G.quality<25?0:G.quality;
- const score=Math.round(costScore*.2+scheduleScore*.2+qualityScore*.2+safetyScore*.2+G.trust*.1+G.team*.05+(100-G.risk)*.05);
- const metrics=[['Forecast',`$${fmt(G.forecast)}M`,'USD millones'],['Desvío CAPEX',`${fmt((G.forecast/G.budget-1)*100)}%`,'vs. presupuesto'],['Avance',`${fmt(G.progress)}%`,'avance final'],['Calidad',`${Math.round(G.quality)}/100`,'indicador'],['Seguridad',`${Math.round(G.safety)}/100`,'indicador']];
- $('finalStats').innerHTML=metrics.map(m=>`<div class="stat"><small>${m[0]}</small><b>${m[1]}</b><em>${m[2]}</em></div>`).join('');
- $('finalScore').textContent=score;$('rating').textContent=score>=85?'Project Leader':score>=70?'PM competente':score>=55?'Entrega con desvíos':'Proyecto en recuperación';
- $('ratingText').textContent=score>=85?'Gestión equilibrada, anticipación y control sostenido.':score>=70?'Buen desempeño general, con oportunidades concretas de mejora.':score>=55?'Se alcanzaron resultados parciales, pero hubo desvíos que requieren atención.':'Los indicadores reflejan problemas sistémicos que deben abordarse antes de una nueva ejecución.';
- const finalSchedule=scheduleAnalysis();$('resultLead').textContent=`${G.name}, completaste la campaña de instalación de superficie Oil & Gas en Neuquén. El resultado integra costo, cronograma por ruta crítica, calidad, seguridad, confianza, equipo y exposición de riesgo.`;
- const weakest=[['Costo',costScore],['Cronograma',scheduleScore],['Calidad',qualityScore],['Seguridad',safetyScore],['Confianza del cliente',G.trust],['Equipo',G.team],['Riesgos',100-G.risk]].sort((a,b)=>a[1]-b[1])[0];
- $('diagnosis').innerHTML=`<p>La dimensión más comprometida fue <b>${weakest[0]}</b> (${Math.round(weakest[1])}/100).</p><p>El forecast final equivale al ${fmt(costRatio*100)}% del presupuesto aprobado. La exposición de riesgo termina en ${Math.round(G.risk)}/100.</p><p>El cronograma estima ${fmt(finalSchedule.forecastWeeks)} semanas totales y una finalización alrededor del período ${Math.ceil(finalSchedule.forecastPeriods)}.</p>`;
- const worst=G.decisions.find(x=>/solapar|energizar para cumplir|congelar compras|diferir registros/i.test(x.choice));
- $('lesson').textContent=worst?`Revisá la decisión “${worst.choice}”. Su beneficio inmediato puede haber trasladado riesgo hacia etapas posteriores. Una buena gestión no elimina toda incertidumbre: la identifica, asigna responsables y prepara respuestas.`:`La principal oportunidad está en fortalecer la anticipación y la gestión de interfaces. Revisá qué decisiones ayudaron a sostener calidad, seguridad y confianza sin deteriorar el forecast.`;
- $('finalLog').innerHTML=G.decisions.map(d=>`<div class="logitem"><b>Período ${d.period} · ${d.phase}</b><small>${d.title}<br><strong>${d.choice}</strong> — ${d.reason}</small></div>`).join('');
- G.score=score;localStorage.setItem('pw30',JSON.stringify(G));show('results');
+let gameCases=[],
+mode="solo",teams=[],teamIndex=0,round=0,selected=-1,metrics={},logs=[],timerInt=null,timeLeft=90,timeMax=90,gameScenario=null;
+const metricNames={schedule:"Cronograma",cost:"Costos",quality:"Calidad",safety:"Seguridad",stakeholders:"Interesados"};
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function setMode(m){mode=m;document.getElementById('modeSolo').classList.toggle('active',m==='solo');document.getElementById('modeTeams').classList.toggle('active',m==='teams');document.getElementById('soloFields').classList.toggle('hidden',m!=='solo');document.getElementById('teamFields').classList.toggle('hidden',m!=='teams')}
+function showRules(){alert("1. Elegí modalidad y escenario. 2. Leé cada situación. 3. Seleccioná una decisión antes de que termine el tiempo. 4. Revisá las consecuencias y el ranking. Los indicadores representan la salud del proyecto: plazo, costo, calidad, seguridad e interesados.")}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+function startGame(){gameScenario=scenarios[document.getElementById('scenario').value];gameCases=pwPickThreeCases(gameScenario.cases);teams=mode==='solo'?[document.getElementById('playerName').value.trim()||'Project Manager']:document.getElementById('teamNames').value.split(',').map(x=>x.trim()).filter(Boolean);if(!teams.length)teams=['Equipo Alfa'];teams=teams.slice(0,6);teams=teams.map(n=>({name:n,metrics:{schedule:70,cost:70,quality:75,safety:85,stakeholders:70},score:0,logs:[]}));teamIndex=0;round=0;timeMax=Number(document.getElementById('timeLimit')?.value||90);if(mode==='solo')timeMax=90;logs=[];renderRound();go('play')}
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function renderStats(target,m){document.getElementById(target).innerHTML=Object.entries(metricNames).map(([k,n])=>`<div class="stat"><small>${n.toUpperCase()}</small><b>${m[k]}</b><div class="meter"><i style="width:${m[k]}%"></i></div></div>`).join('')}
+function renderRound(){selected=-1;let t=teams[teamIndex],c=gameScenario.cases[gameCases[round]];document.getElementById('roundLabel').textContent=`RONDA ${String(round+1).padStart(2,'0')} / 03`;document.getElementById('gameTitle').textContent=gameScenario.name;document.getElementById('teamLabel').textContent=`Turno de: ${t.name} · ${teamIndex+1} de ${teams.length}`;document.getElementById('domainTag').textContent=gameScenario.domain;document.getElementById('topicTag').textContent=c.topic;document.getElementById('caseTitle').textContent=c.title;document.getElementById('caseText').textContent=c.text;document.getElementById('feedback').innerHTML='';document.getElementById('submitChoice').disabled=true;document.getElementById('choices').innerHTML=c.choices.map((x,i)=>`<button class="choice" onclick="selectChoice(${i})" id="choice${i}"><strong>${x[0]}.</strong>${x[1]}<small>${x[2]}</small></button>`).join('');document.getElementById('missionStatus').textContent=`Decisiones pendientes: ${3-round}`;renderStats('stats',t.metrics);startTimer()}
+function selectChoice(i){selected=i;document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));document.getElementById('choice'+i).classList.add('selected');document.getElementById('submitChoice').disabled=false}
+function startTimer(){clearInterval(timerInt);timeLeft=timeMax||999999;updateTimer();if(!timeMax){document.getElementById('timer').textContent='∞';return}timerInt=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timerInt);if(selected<0)selected=0;submitDecision(true)}},1000)}
+function updateTimer(){let mm=String(Math.floor(timeLeft/60)).padStart(2,'0'),ss=String(timeLeft%60).padStart(2,'0');document.getElementById('timer').textContent=`${mm}:${ss}`;document.getElementById('timebar').style.width=Math.max(0,timeLeft/timeMax*100)+'%'}
+function submitDecision(timeout=false){if(selected<0)return;clearInterval(timerInt);let c=gameScenario.cases[gameCases[round]],choice=c.choices[selected],t=teams[teamIndex];Object.entries(choice[3]).forEach(([k,v])=>t.metrics[k]=clamp(t.metrics[k]+v));let avg=Object.values(t.metrics).reduce((a,b)=>a+b,0)/5;let score=Math.round(avg*0.75+Object.values(choice[3]).reduce((a,b)=>a+b,0)*0.8+(timeout?-5:0));t.score+=score;t.logs.push({round:round+1,title:c.title,decision:choice[0]+'. '+choice[1],impact:choice[3],explanation:choice[4],timeout});document.getElementById('feedback').innerHTML=`<div class="result ${Object.values(choice[3]).reduce((a,b)=>a+b,0)<-5?'bad':''}"><h3>${timeout?'Tiempo agotado · ':''}Consecuencias de tu decisión</h3><p>${choice[4]}</p><p><b>Impacto:</b> ${Object.entries(choice[3]).map(([k,v])=>`${metricNames[k]} ${v>0?'+':''}${v}`).join(' · ')}</p><button class="btn orange" style="margin-top:10px" onclick="nextRound()">CONTINUAR →</button></div>`;document.getElementById('submitChoice').disabled=true;document.querySelectorAll('.choice').forEach(x=>x.disabled=true);renderStats('stats',t.metrics)}
+function nextRound(){if(round<2){round++;if(teamIndex<teams.length-1){teamIndex++}else teamIndex=0;renderRound();}else{if(teamIndex<teams.length-1){teamIndex++;round=0;renderRound()}else finishGame()}}
+function finishGame(){clearInterval(timerInt);let sorted=[...teams].sort((a,b)=>finalScore(b)-finalScore(a));let winner=sorted[0];let my=teams[0];document.getElementById('resultSubtitle').textContent=`Escenario: ${gameScenario.name} · ${teams.length} participante(s) · 3 decisiones por equipo`;renderStats('finalStats',winner.metrics);document.getElementById('finalScore').textContent=finalScore(winner);document.getElementById('performanceText').textContent=`${winner.name} · ${performance(finalScore(winner))}`;let weakest=Object.entries(winner.metrics).sort((a,b)=>a[1]-b[1])[0];document.getElementById('diagnosis').textContent=`Principal oportunidad: ${metricNames[weakest[0]]}`;document.getElementById('diagnosisText').textContent=`El indicador más bajo terminó en ${weakest[1]}/100. Revisá las decisiones que afectaron esta dimensión y cómo equilibrarlas en una próxima partida.`;document.getElementById('ranking').innerHTML=sorted.map((t,i)=>`<div class="rankrow"><div class="ranknum">#${i+1}</div><div><b>${t.name}</b><div class="muted" style="font-size:12px">${performance(finalScore(t))}</div></div><b style="text-align:right">${finalScore(t)} pts</b></div>`).join('');document.getElementById('log').innerHTML=sorted.map(t=>`<h3>${t.name}</h3>`+t.logs.map(l=>`<div style="border-top:1px solid var(--line);padding:12px 0"><b>Ronda ${l.round}: ${l.title}</b><p class="muted">${l.decision}</p><p>${l.explanation}</p></div>`).join('')).join('');go('results')}
+function finalScore(t){let m=Object.values(t.metrics);let avg=m.reduce((a,b)=>a+b,0)/m.length;let floor=Math.min(...m);return Math.round(avg*0.8+floor*0.2)}
+function performance(s){return s>=85?'Desempeño sobresaliente':s>=75?'Gestión sólida':s>=60?'Proyecto bajo presión':'Proyecto en zona crítica'}
+
+// ===== PROJECT WARS: Firebase Realtime Database multiplayer =====
+const firebaseConfig = {
+  apiKey: "AIzaSyCTXY-z-s1vck1GZdahgbiW0x8VTOP7V0M",
+  authDomain: "project-wars-c0614.firebaseapp.com",
+  databaseURL: "https://project-wars-c0614-default-rtdb.firebaseio.com",
+  projectId: "project-wars-c0614",
+  storageBucket: "project-wars-c0614.firebasestorage.app",
+  messagingSenderId: "281055366632",
+  appId: "1:281055366632:web:adccbfa96a3ab38120a85d"
+};
+let pwApp=null, pwAuth=null, pwDb=null, pwUid=null, pwRoomCode=null, pwRoomRef=null;
+let pwRoomData=null, pwIsHost=false, pwOnlineChoice=-1, pwRoomListener=null, pwLastRound=-1;
+
+function initPWFirebase(){
+ if(!window.firebase) throw new Error("No se pudo cargar Firebase. Revisá tu conexión.");
+ if(!pwApp){pwApp=firebase.initializeApp(firebaseConfig);pwAuth=firebase.auth();pwDb=firebase.database();}
 }
-function exportSave(){const blob=new Blob([JSON.stringify(G,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='project-wars-campana.json';a.click();URL.revokeObjectURL(a.href)}
+function openOnline(){document.getElementById('onlineModal').style.display='flex';document.getElementById('onlineError').textContent='';}
+function closeOnline(){document.getElementById('onlineModal').style.display='none';}
+function showOnlineError(e){document.getElementById('onlineError').textContent=e && e.message ? e.message : String(e);}
+async function ensurePWAuth(){
+ initPWFirebase();
+ if(!pwAuth.currentUser) await pwAuth.signInAnonymously();
+ pwUid=pwAuth.currentUser.uid;
+}
+function pwCode(){
+ const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';
+ for(let i=0;i<6;i++)s+=alphabet[Math.floor(Math.random()*alphabet.length)];
+ return s;
+}
+function pwInitialPlayer(name){
+ return {name:name,score:0,metrics:{schedule:70,cost:70,quality:75,safety:85,stakeholders:70},logs:[],joinedAt:Date.now()};
+}
+async function createOnlineRoom(){
+ try{
+  await ensurePWAuth();
+  const name=document.getElementById('onlineName').value.trim()||'Anfitrión';
+  const scenarioKey=document.getElementById('onlineScenario').value;
+  let code=pwCode();
+  for(let tries=0;tries<8;tries++){
+   const exists=await pwDb.ref('rooms/'+code).get();
+   if(!exists.exists())break;
+   code=pwCode();
+  }
+  pwRoomCode=code;pwIsHost=true;pwRoomRef=pwDb.ref('rooms/'+code);
+  await pwRoomRef.set({
+   hostUid:pwUid,status:'lobby',scenarioKey:scenarioKey,roundIndex:0,
+   createdAt:firebase.database.ServerValue.TIMESTAMP,
+   players:{[pwUid]:pwInitialPlayer(name)},submissions:{}
+  });
+  closeOnline();listenPWRoom();
+ }catch(e){showOnlineError(e);}
+}
+async function joinOnlineRoom(){
+ try{
+  await ensurePWAuth();
+  const code=document.getElementById('joinCode').value.trim().toUpperCase();
+  if(!/^[A-Z0-9]{6}$/.test(code))throw new Error('Ingresá un código de sala de seis caracteres.');
+  const ref=pwDb.ref('rooms/'+code),snap=await ref.get();
+  if(!snap.exists())throw new Error('No encontramos esa sala. Revisá el código.');
+  const room=snap.val();
+  if(room.status!=='lobby')throw new Error('La partida ya comenzó o terminó.');
+  const name=document.getElementById('onlineName').value.trim()||'Participante';
+  await ref.child('players/'+pwUid).set(pwInitialPlayer(name));
+  pwRoomCode=code;pwRoomRef=ref;pwIsHost=false;closeOnline();listenPWRoom();
+ }catch(e){showOnlineError(e);}
+}
+function listenPWRoom(){
+ if(pwRoomRef && pwRoomListener)pwRoomRef.off('value',pwRoomListener);
+ pwRoomListener=snap=>{
+  if(!snap.exists()){toast('La sala ya no existe.');leaveOnline();return;}
+  pwRoomData=snap.val();renderPWRoom();
+ };
+ pwRoomRef.on('value',pwRoomListener);
+ go('onlineLobby');
+}
+function pwEscape(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function renderPWRoom(){
+ const r=pwRoomData;if(!r)return;
+ document.getElementById('roomCodeDisplay').textContent=pwRoomCode;
+ document.getElementById('onlineHeading').textContent=r.status==='lobby'?'Sala de espera':'Partida en curso';
+ document.getElementById('onlineSub').textContent='Escenario: '+scenarios[r.scenarioKey].name;
+ const players=Object.entries(r.players||{});
+ document.getElementById('onlinePlayers').innerHTML='<b>Participantes</b>'+players.map(([uid,p])=>`<div class="rankrow"><div>👤</div><div><b>${pwEscape(p.name)}</b>${uid===r.hostUid?' <span class="tag">ANFITRIÓN</span>':''}</div><span class="muted">${p.score||0} pts</span></div>`).join('');
+ document.getElementById('hostControls').classList.toggle('hidden',!pwIsHost||r.status!=='lobby');
+ document.getElementById('guestWaiting').classList.toggle('hidden',pwIsHost||r.status!=='lobby');
+ if(r.status==='playing'){renderPWGame();go('onlineGame');}
+ if(r.status==='results'){renderPWResults();go('onlineResults');}
+}
+async function startOnlineGame(){
+ try{if(!pwIsHost||!pwRoomData)return;const caseOrder=pwPickThreeCases(scenarios[pwRoomData.scenarioKey].cases);await pwRoomRef.update({status:'playing',roundIndex:0,caseOrder,submissions:{}});}
+ catch(e){toast('No se pudo iniciar: '+e.message);}
+}
+function renderPWGame(){
+ const r=pwRoomData,scenario=scenarios[r.scenarioKey],c=scenario.cases[(r.caseOrder||[0,1,2])[r.roundIndex]],me=r.players[pwUid];
+ if(!c||!me)return;
+ if(pwLastRound!==r.roundIndex){pwOnlineChoice=-1;pwLastRound=r.roundIndex;}
+ document.getElementById('onlineRoundLabel').textContent=`RONDA ${String(r.roundIndex+1).padStart(2,'0')} / 03`;
+ document.getElementById('onlineCaseTitle').textContent=c.title;
+ document.getElementById('onlineCaseText').textContent=c.text;
+ document.getElementById('onlineTopic').textContent=c.topic;
+ document.getElementById('onlinePlayerLabel').textContent=`Jugando como ${me.name} · Sala ${pwRoomCode}`;
+ renderStats('onlineStats',me.metrics);
+ const submitted=(r.submissions||{})[r.roundIndex]?.[pwUid];
+ document.getElementById('onlineChoices').innerHTML=c.choices.map((x,i)=>`<button class="choice ${pwOnlineChoice===i?'selected':''}" ${submitted?'disabled':''} onclick="selectPWChoice(${i})"><strong>${x[0]}.</strong>${x[1]}<small>${x[2]}</small></button>`).join('');
+ document.getElementById('onlineSubmit').disabled=!!submitted||pwOnlineChoice<0;
+ document.getElementById('onlineSubmit').textContent=submitted?'DECISIÓN ENVIADA':'ENVIAR DECISIÓN →';
+ document.getElementById('onlineFeedback').innerHTML=submitted?'<div class="result"><h3>Decisión registrada</h3><p>Esperando a los demás participantes y al anfitrión.</p></div>':'';
+ const submissions=(r.submissions||{})[r.roundIndex]||{},count=Object.keys(submissions).length,total=Object.keys(r.players||{}).length;
+ document.getElementById('onlineProgress').textContent=`${count} de ${total} decisiones recibidas`;
+ document.getElementById('onlineVotes').innerHTML=Object.entries(r.players||{}).map(([uid,p])=>`<div class="rankrow"><div>👤</div><div>${pwEscape(p.name)}</div><div>${submissions[uid]?'✓ Enviado':'Esperando'}</div></div>`).join('');
+ const next=document.getElementById('onlineHostNext');
+ next.classList.toggle('hidden',!pwIsHost);
+ next.querySelector('button').disabled=!pwIsHost||count!==total||total===0;
+}
+function selectPWChoice(i){pwOnlineChoice=i;renderPWGame();}
+async function submitOnlineDecision(){
+ try{
+  if(pwOnlineChoice<0||!pwRoomData)return;
+  const round=pwRoomData.roundIndex;
+  await pwRoomRef.child(`submissions/${round}/${pwUid}`).set({
+   choiceIndex:pwOnlineChoice,submittedAt:firebase.database.ServerValue.TIMESTAMP
+  });
+ }catch(e){toast('No se pudo enviar la decisión: '+e.message);}
+}
+async function advanceOnlineRound(){
+ try{
+  if(!pwIsHost||!pwRoomData)return;
+  const r=pwRoomData,idx=r.roundIndex,subs=(r.submissions||{})[idx]||{},players=r.players||{};
+  if(Object.keys(subs).length!==Object.keys(players).length){toast('Todavía faltan decisiones.');return;}
+  const scenario=scenarios[r.scenarioKey],c=scenario.cases[(r.caseOrder||[0,1,2])[idx]],updates={};
+  Object.entries(subs).forEach(([uid,s])=>{
+   const p=players[uid],choice=c.choices[s.choiceIndex];if(!choice)return;
+   const m={...p.metrics};
+   Object.entries(choice[3]).forEach(([k,v])=>m[k]=clamp(m[k]+v));
+   const avg=Object.values(m).reduce((a,b)=>a+b,0)/5;
+   const points=Math.round(avg*.75+Object.values(choice[3]).reduce((a,b)=>a+b,0)*.8);
+   updates[`players/${uid}/metrics`]=m;
+   updates[`players/${uid}/score`]=(p.score||0)+points;
+   updates[`players/${uid}/logs/${idx}`]={round:idx+1,title:c.title,decision:choice[0]+'. '+choice[1],explanation:choice[4]};
+  });
+  if(idx===2)await pwRoomRef.update({...updates,status:'results'});
+  else{pwOnlineChoice=-1;await pwRoomRef.update({...updates,roundIndex:idx+1});}
+ }catch(e){toast('No se pudo cerrar la ronda: '+e.message);}
+}
+function pwFinalScore(p){
+ const values=Object.values(p.metrics||{});return Math.round(values.reduce((a,b)=>a+b,0)/values.length*.8+Math.min(...values)*.2);
+}
+function renderPWResults(){
+ const r=pwRoomData;
+ const players=Object.entries(r.players||{}).map(([uid,p])=>({uid,...p})).sort((a,b)=>pwFinalScore(b)-pwFinalScore(a));
+ document.getElementById('onlineRanking').innerHTML=players.map((p,i)=>`<div class="rankrow"><div class="ranknum">#${i+1}</div><div><b>${pwEscape(p.name)}</b><div class="muted">${Object.entries(p.metrics).map(([k,v])=>`${metricNames[k]} ${v}`).join(' · ')}</div></div><b>${pwFinalScore(p)} pts</b></div>`).join('');
+}
+async function leaveOnline(){
+ try{
+  if(pwRoomRef&&pwRoomListener)pwRoomRef.off('value',pwRoomListener);
+  if(pwRoomRef&&pwUid&&!pwIsHost&&pwRoomData?.status==='lobby')await pwRoomRef.child('players/'+pwUid).remove();
+ }catch(e){}
+ pwRoomRef=null;pwRoomData=null;pwRoomCode=null;pwRoomListener=null;pwIsHost=false;pwOnlineChoice=-1;pwLastRound=-1;go('home');
+}
+
 </script>
 </body></html>
